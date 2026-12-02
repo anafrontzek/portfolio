@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roteiro de captação — BYD · McLarty Maia Pinheiros | Ana Frontzek</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A;--bg2:#121212;--line:#262624;--fg:#EFECE6;--soft:#B5B2AA;--mute:#8A877F;--acc:#E10600;--ok:#3DDC6A;
+  --sans:'Archivo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Instrument Serif',Georgia,serif;
+  --pad:clamp(16px,3vw,40px);
+  --ease:cubic-bezier(.2,.7,.1,1);--ease-curtain:cubic-bezier(.77,0,.18,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{line-height:1.45;font-size:16px;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+.xl{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.055em;line-height:.84}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--acc)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.dot{color:var(--acc)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+section{padding:clamp(80px,11vw,150px) 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:34px;gap:20px}
+.sec-head h2{font-size:clamp(38px,7vw,104px)}
+.big{font-size:clamp(20px,2.2vw,30px);line-height:1.2;max-width:38ch;margin-bottom:40px}
+.big em{font-style:normal;color:var(--acc)}
+
+/* nav */
+.logo{position:fixed;top:22px;left:var(--pad);z-index:20;font-weight:900;font-stretch:125%;font-size:15px;letter-spacing:-.02em;text-decoration:none}
+.nav{position:fixed;top:14px;right:var(--pad);z-index:20;display:flex;gap:16px;align-items:center;padding:10px 16px;border-radius:99px;
+  background:rgba(18,18,18,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
+.nav a{text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.nav a:hover{color:var(--acc)}
+.nav .live{display:flex;align-items:center;gap:7px;color:var(--fg)}
+.recdot{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* progress */
+.prog{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,10,10,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.prog .bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s var(--ease)}
+.prog .mono{color:var(--fg);white-space:nowrap}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:70px;position:relative}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:auto;padding-top:110px}
+.meta span{display:block}.meta .v{color:var(--fg);margin-top:4px}
+.hero h1{font-size:clamp(56px,14vw,250px);margin:40px 0 26px}
+.hero .lead{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end}
+.hero .lead p{font-size:clamp(20px,2.3vw,32px);line-height:1.15;letter-spacing:-.01em;max-width:22ch}
+.hero .lead small{color:var(--soft);font-size:15px;max-width:46ch}
+
+/* local */
+.loc{display:grid;grid-template-columns:7fr 5fr;gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(22px,2.6vw,32px);line-height:.95;margin:12px 0 10px}
+.card p,.card li{color:var(--soft);font-size:15px}
+.card ul{list-style:none;margin-top:10px}
+.card li{display:flex;gap:10px;padding:4px 0}
+.card li::before{content:"→";color:var(--acc);flex:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:12px 20px;border-radius:99px;background:var(--fg);color:var(--bg);transition:background .25s,color .25s;border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+.clock{font-weight:900;font-stretch:125%;font-size:clamp(64px,9vw,130px);letter-spacing:-.05em;line-height:.9;margin:12px 0 6px}
+
+/* análise */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{font-weight:900;font-stretch:125%;font-size:46px;letter-spacing:-.05em;line-height:1;color:var(--fg);margin:12px 0 4px}
+.stat small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--mute);letter-spacing:.03em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.flow span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--soft)}
+.flow span b{color:var(--acc);font-weight:500;margin-right:6px}
+
+/* timeline */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.step{padding:22px 16px 26px 0;border-right:1px solid var(--line);margin-right:16px}
+.step:last-child{border-right:0}
+.step b{display:block;font-weight:900;font-stretch:125%;font-size:36px;letter-spacing:-.05em;line-height:1}
+.step h4{font-size:16px;margin:14px 0 6px;font-weight:600}
+.step p{color:var(--soft);font-size:14px}
+.step.now b{color:var(--acc)}
+
+/* blocos de planos */
+.bloco{border-top:1px solid var(--line);padding:30px 0 36px;display:grid;grid-template-columns:4fr 8fr;gap:30px}
+.bloco>div{min-width:0}
+.bloco .hd h3{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;font-size:clamp(30px,4vw,56px);line-height:.88;margin:10px 0 12px}
+.bloco .hd p{color:var(--soft);font-size:14px;max-width:36ch}
+.bloco .hd .lens{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.bloco .hd .lens span{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;background:#1a1a19;color:var(--fg)}
+.shots{list-style:none;border-top:1px solid var(--line)}
+.shot{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.shot .box{width:20px;height:20px;border:1.5px solid var(--mute);border-radius:5px;margin-top:2px;display:grid;place-items:center;transition:all .2s}
+.shot .box::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.shot b{font-weight:600;font-size:15px;display:block}
+.shot span{color:var(--soft);font-size:13px;display:block;margin-top:2px}
+.shot .tag{font-style:normal;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap;margin-top:3px}
+.shot .tag.must{color:var(--acc)}
+.shot.done .box{background:var(--acc);border-color:var(--acc)}
+.shot.done .box::after{opacity:1}
+.shot.done b{text-decoration:line-through;text-decoration-color:var(--acc);color:var(--mute)}
+.reel{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:none;width:118px}
+.reel img{width:118px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.reel figcaption{font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:6px;line-height:1.3;text-transform:uppercase;letter-spacing:.03em}
+
+/* config */
+.spec{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:3fr 4fr 5fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-weight:600}
+.row em{font-style:normal;font-weight:800;font-stretch:115%}
+.row span{color:var(--soft);font-size:14px}
+
+/* alertas */
+.alert{border:1px solid var(--acc);border-radius:14px;padding:22px;background:rgba(225,6,0,.06)}
+.alert h3{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;font-size:22px;line-height:.95;margin:10px 0 8px}
+.alert p{color:var(--soft);font-size:14px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:88vh;max-width:92vw;border-radius:12px}
+.lb p{position:absolute;bottom:24px;left:0;right:0;text-align:center}
+
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0 90px;gap:20px;flex-wrap:wrap;margin-top:90px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.cut{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease-curtain)}
+.cut.in{clip-path:inset(0 0 0 0)}
+
+@media (max-width:900px){
+  .meta{grid-template-columns:1fr 1fr}
+  .hero .lead,.loc,.grid2,.bloco{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+  .row{grid-template-columns:1fr;gap:3px}
+  .nav a:not(.keep){display:none}
+  .bloco{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.cut{opacity:1;transform:none;clip-path:none}}
+</style>
+</head>
+<body>
+
+<a class="logo" href="#topo">FRONTZEK<span class="dot">.</span></a>
+<nav class="nav">
+  <span class="live mono"><i class="recdot"></i>Hoje · 18h30</span>
+  <a href="#refs">Refs</a>
+  <a href="#planos" class="keep">Planos</a>
+  <a href="#kit" class="keep">Kit</a>
+  <a href="#henry">Henry</a>
+</nav>
+
+<header class="hero wrap" id="topo">
+  <div class="meta mono">
+    <div><span>(Cliente)</span><span class="v">BYD<br>McLarty Maia Pinheiros</span></div>
+    <div><span>(Captação)</span><span class="v">Qua · 02.12.2026<br>Chegada 18h30</span></div>
+    <div><span>(Formato)</span><span class="v">Vertical 9:16<br>Filme de evento</span></div>
+    <div><span>(Entrega)</span><span class="v" style="color:var(--acc)">Qui · 03.12<br>Edição Henry</span></div>
+  </div>
+  <h1 class="xl cut">Roteiro<span class="dot">.</span></h1>
+  <div class="lead">
+    <p class="rv">Noite na BYD Pinheiros. Mesmo DNA dos filmes da McLarty Maia: <span class="it">escuro, quente e cheio de gente.</span></p>
+    <small class="rv">Roteiro de captação montado a partir das duas referências (Range Rover e MINI). Os planos estão em blocos, na ordem em que vão acontecer. Toque num plano para marcar como feito. As marcações ficam salvas neste celular.</small>
+  </div>
+</header>
+
+<!-- 01 LOCAL -->
+<section class="wrap" id="local">
+  <div class="sec-head rv"><h2 class="xl">Local</h2><span class="mono">(01)</span></div>
+  <div class="loc">
+    <div class="card rv">
+      <span class="mono">(Endereço)</span>
+      <h3>McLarty Maia<br>BYD Pinheiros<span class="dot">.</span></h3>
+      <p>Av. Dra. Ruth Cardoso, 7945 — Pinheiros, São Paulo · 05425-070</p>
+      <div class="acts">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=McLarty%20Maia%20BYD%20Pinheiros%2C%20Av.%20Dra.%20Ruth%20Cardoso%2C%207945">Abrir no Maps ↗</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Av.%20Dra.%20Ruth%20Cardoso%207945%20S%C3%A3o%20Paulo&navigate=yes">Waze ↗</a>
+      </div>
+    </div>
+    <div class="card rv">
+      <span class="mono">(Chegada)</span>
+      <div class="clock">18:30</div>
+      <p id="countdown" class="mono" style="color:var(--fg)"></p>
+      <p style="margin-top:10px">Chegar com bateria cheia e cartão formatado. A primeira meia hora é para filmar o carro e o espaço antes de os convidados chegarem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 REFS -->
+<section class="wrap" id="refs">
+  <div class="sec-head rv"><h2 class="xl">As refs</h2><span class="mono">(02) · o que copiar</span></div>
+  <p class="big rv">Os dois filmes seguem a mesma fórmula: <em>tudo vertical, low-key e quente</em>, o carro mostrado só pelos reflexos e muita gente real. A diferença entre eles é o ritmo.</p>
+  <div class="grid2">
+    <div class="card rv">
+      <span class="mono">(Ref A) · Range Rover</span>
+      <div class="stat">~60 <small>cortes em 82s</small></div>
+      <p>Abre com uma montagem rápida de detalhes (corte de ~0,5s) e depois <b style="color:var(--fg)">segura as falas</b> em planos de 3 a 6s, com flores e velas desfocadas na frente. Muito detalhe de carro no escuro: farol, roda, seletor, volante, luz da porta e a tela de bateria.</p>
+    </div>
+    <div class="card rv">
+      <span class="mono">(Ref B) · MINI</span>
+      <div class="stat">~125 <small>cortes em 87s</small></div>
+      <p>Quase não tem fala. É <b style="color:var(--fg)">tudo picado</b> (~0,7s por plano): gente chegando, ativações, brinde, drink, prato e risada. Câmera sempre na mão, muito plano por cima do ombro e convidado mexendo em alguma coisa.</p>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card rv"><span class="mono">(Luz e cor)</span><h3>Preto denso,<br>luz prática</h3><p>Sombras pretas e luz quente das velas e sancas. Halation leve nos pontos de luz, que é o visual de Pro-Mist. Nada de luz chapada.</p></div>
+    <div class="card rv"><span class="mono">(Assinatura)</span><h3>Marca + McLarty<br>no rodapé</h3><p>Os dois logos pequenos no centro inferior do quadro, o filme inteiro. Termina com uma cartela de logo sobre bokeh de luzes. <b style="color:var(--fg)">Filmar os plates de bokeh!</b></p></div>
+    <div class="card rv"><span class="mono">(Câmera)</span><h3>Sempre<br>em movimento</h3><p>Push-in lento no carro, seguir convidado de costas, rack focus de primeiro plano. Fixo só nas falas.</p></div>
+  </div>
+  <div class="card rv" style="margin-top:12px">
+    <span class="mono">(Estrutura das duas)</span>
+    <div class="flow" style="margin-top:14px">
+      <span><b>01</b>Fachada à noite</span><span><b>02</b>Convidado entrando</span><span><b>03</b>Decor e mesa</span><span><b>04</b>Carro em detalhe</span><span><b>05</b>Falas</span><span><b>06</b>Gente com o carro</span><span><b>07</b>Drink e comida</span><span><b>08</b>Geral cheio</span><span><b>09</b>Cartela de logo</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TIMELINE -->
+<section class="wrap" id="dia">
+  <div class="sec-head rv"><h2 class="xl">A noite</h2><span class="mono">(03) · horários estimados</span></div>
+  <div class="steps rv">
+    <div class="step now"><b>18h30</b><h4>Chegada</h4><p>Falar com quem coordena: horário das falas, quem fala, se vai ter revelação do carro e onde tem tomada.</p></div>
+    <div class="step"><b>18h45</b><h4>Vazio</h4><p>Blocos B e C: carro e decor sem ninguém. É a única hora com a loja limpa.</p></div>
+    <div class="step"><b>Chegada</b><h4>Convidados</h4><p>Bloco A, com fachada e entrada. Depois o bloco D, gente com o carro.</p></div>
+    <div class="step"><b>Falas</b><h4>Tripé</h4><p>Bloco E: fala inteira no fixo e depois os contraplanos da plateia.</p></div>
+    <div class="step"><b>Jantar</b><h4>Mesa</h4><p>Bloco F: drink, brinde, prato e risada. Fazer em 60p para ter slow.</p></div>
+    <div class="step"><b>Fim</b><h4>Fechamento</h4><p>Bloco G: geral cheio, saída, plates de bokeh. Depois descarregar e subir pro Henry.</p></div>
+  </div>
+</section>
+
+<!-- 04 PLANOS -->
+<section class="wrap" id="planos">
+  <div class="sec-head rv"><h2 class="xl">Planos</h2><span class="mono">(04) · <span style="color:var(--acc)">●</span> = obrigatório</span></div>
+  <div id="blocos"></div>
+</section>
+
+<!-- 05 CONFIG -->
+<section class="wrap" id="config">
+  <div class="sec-head rv"><h2 class="xl">Câmera</h2><span class="mono">(05) · a7 IV</span></div>
+  <div class="spec rv" id="specT"></div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="alert rv"><span class="mono" style="color:var(--acc)">(Atenção) · Áudio</span><h3>Sem lapela hoje</h3><p>A Lark M1 ficou em Brasília. Para as falas: VideoMicro 2 na câmera e <b style="color:var(--fg)">pedir saída da mesa de som</b> do evento, se tiver. Como backup, deixar o celular gravando áudio perto da caixa ou do palco. O Henry sincroniza pela onda.</p></div>
+    <div class="alert rv"><span class="mono" style="color:var(--acc)">(Atenção) · Energia</span><h3>Só 2 baterias</h3><p>Carregar as duas até 100% antes de sair e levar o carregador. A a7 IV aceita energia pela USB-C: na hora das falas, se tiver tomada perto do tripé, deixar ligada direto. Desligar a câmera entre os blocos.</p></div>
+  </div>
+</section>
+
+<!-- 06 KIT -->
+<section class="wrap" id="kit">
+  <div class="sec-head rv"><h2 class="xl">Checklist</h2><span class="mono">(06) · antes de sair</span></div>
+  <div id="kitL"></div>
+</section>
+
+<!-- 07 HENRY -->
+<section class="wrap" id="henry">
+  <div class="sec-head rv"><h2 class="xl">Pro Henry</h2><span class="mono">(07) · subir hoje</span></div>
+  <p class="big rv">A entrega é amanhã, então o material tem que sair <em>hoje à noite</em>, organizado para ele abrir e já começar a cortar.</p>
+  <div id="henryL"></div>
+  <div class="card rv" style="margin-top:12px">
+    <span class="mono">(Mensagem pronta)</span>
+    <p id="msgHenry" style="color:var(--fg);margin-top:10px;white-space:pre-line"></p>
+    <div class="acts"><button class="btn" id="copyMsg">Copiar mensagem</button><a class="btn ghost" href="#topo" id="copyLink">Copiar link deste roteiro</a></div>
+  </div>
+  <footer class="mono">
+    <span>Ana Frontzek — Direção · Captação · Edição</span>
+    <span>Roteiro interno · BYD 02.12</span>
+    <a href="#" id="reset" style="text-decoration:none">Zerar marcações ↺</a>
+  </footer>
+</section>
+
+<div class="prog"><span class="mono" id="progT">0 / 0</span><div class="bar"><i id="progB"></i></div><span class="mono">Feito</span></div>
+<div class="lb" id="lb"><img alt=""><p class="mono"></p></div>
+
+<script>
+const R='refs/';
+/* [id, título, descrição, lentes, planos[[texto, detalhe, tag, must]], refs[[arquivo, legenda]]] */
+const BLOCOS=[
+ ["A","Fachada & chegada","Abre o filme. Loja acesa no escuro da rua e o convidado entrando. Filmar quando chegarem os primeiros, sem esperar lotar.",["11mm","24-70"],[
+   ["Fachada BYD à noite com logo aceso","Aberto, 11mm, push-in lento ou travelling lateral na calçada","11mm",1],
+   ["Carro na vitrine visto da rua","Pelo vidro, com os reflexos da rua passando","24-70",0],
+   ["Convidado entrando de costas","Seguir no RS5 desde a porta até o salão, como a Ref A","RS5",1],
+   ["Recepção, check-in e primeiro sorriso","Mãos, crachá, cumprimento. Plano curto","35mm",0],
+   ["Pés e passos no piso brilhante","Detalhe para transição. Câmera baixa","60p",0]
+ ],[["4571_4","Fachada noite"],["4571_5","Entrando de costas"],["4572_0","Carro na loja"],["4572_1","Recepção / porta"],["4572_2","POV seguindo"]]],
+
+ ["B","Espaço vazio","Antes dos convidados. Decor, mesa posta e plano geral da loja limpa. Depois repetir o mesmo enquadramento cheio para fazer o antes e depois.",["35mm f1.4","24-70"],[
+   ["Mesa posta: velas, flores, taças","Rack focus de primeiro plano para o fundo","35mm",1],
+   ["Detalhes da decor e dos brindes","Objetos que contam o tema da noite","35mm",0],
+   ["Geral do salão vazio, alto","Anotar o enquadramento e repetir cheio no bloco G","11mm",1],
+   ["Comida montada antes de servir","Overhead e close, com luz de vela","60p",0]
+ ],[["4571_0","Detalhe decor"],["4571_7","Comida close"],["4572_14","Brinde / cartão"],["4572_5","Ativação"]]],
+
+ ["C","O carro","O coração da Ref A. Carro no escuro, aparecendo pelos reflexos. Pedir para acender farol e painel. Em 60p para as rampas.",["35mm f1.4","24-70","60p"],[
+   ["Farol / DRL aceso no escuro","Linha de luz recortando o preto. Fazer acender se der","60p",1],
+   ["Logo BYD na frente e na traseira","Push-in lento, foco perfeito","24-70",1],
+   ["Roda em movimento lateral","Câmera baixa deslizando, reflexo correndo na lataria","RS5",1],
+   ["Reflexo das luzes do teto correndo pela lataria","Travelling lento ao longo da lateral","RS5",1],
+   ["Volante, painel e seletor","Detalhes do interior, com luz ambiente ligada","35mm",0],
+   ["Tela central / multimídia","Ligar; se a tela girar, filmar o giro inteiro","60p",1],
+   ["Tela de bateria / autonomia (EV)","É a cara da BYD. Equivale ao plano do 100% da Ref A","35mm",1],
+   ["Porta abrindo + luz de cortesia","Plano baixo na soleira","60p",0],
+   ["Plano inteiro do carro no salão","Frontal 3/4, simétrico, para ter respiro","11mm",0]
+ ],[["4571_8","Farol DRL"],["4571_21","Grade + logo"],["4571_12","Roda"],["4571_20","Reflexo lateral"],["4571_11","Seletor"],["4571_13","Volante"],["4571_24","Tela EV"],["4571_22","Luz da porta"],["4571_19","Carro inteiro"]]],
+
+ ["D","Gente com o carro","O que dá vida. Convidado tocando, sentando, fotografando. Câmera na mão, chegar perto e ficar invisível.",["35mm","24-70 a 70mm"],[
+   ["Convidado ao volante sorrindo","Pela janela ou pelo banco do passageiro","35mm",1],
+   ["Gente fotografando o carro com celular","Por cima do ombro, a tela do celular aparecendo","24-70",1],
+   ["Mão na lataria / abrindo a porta","Detalhe, gesto curto","60p",0],
+   ["Grupos conversando perto do carro","Teleobjetiva a 70mm, pessoas na frente desfocadas","70mm",0],
+   ["Equipe da loja e anfitriões","Recebendo, explicando o carro","35mm",0],
+   ["Ativações do evento (se tiver)","Brinde, personalização, artista. Mostrar a mão fazendo","35mm",0]
+ ],[["4571_23","Ao volante"],["4572_17","Celular OTS"],["4572_9","Mãos + celular"],["4572_6","Reação"],["4572_3","Retrato"],["4572_12","Ativação"]]],
+
+ ["E","Falas","Na Ref A as falas seguram o ritmo. Fala inteira no tripé, depois a câmera solta. Combinar antes o horário e onde a pessoa vai ficar.",["Tripé","24-70","24p"],[
+   ["Fala inteira em plano médio fixo","Tripé, 24p, não cortar a gravação","Tripé",1],
+   ["Mesma fala com primeiro plano","Flores ou velas desfocadas na frente, como na Ref A","35mm",1],
+   ["Contraplano: plateia ouvindo","Rostos, alguém filmando com o celular","70mm",1],
+   ["Aplausos e reação no final","Ficar pronta para o fim da fala","24p",1],
+   ["Geral com o palestrante e o carro","Para situar, 11mm atrás da plateia","11mm",0]
+ ],[["4571_2","Fala + 1º plano"],["4571_16","Fala plano médio"],["4571_25","Geral plateia"],["4571_18","Aplausos"]]],
+
+ ["F","Drink & mesa","O ritmo da Ref B. Tudo curto, em 60p, para picar e fazer rampas.",["35mm f1.4","60p"],[
+   ["Drink sendo servido, gelo, colher","Macro, contraluz","60p",1],
+   ["Brinde: taças batendo","Bem perto, foco nas taças","60p",1],
+   ["Vinho ou espumante sendo servido","Garrafa entrando no quadro","60p",0],
+   ["Prato chegando / overhead da mesa","Whip pan para sair do plano","35mm",0],
+   ["Retratos sinceros na mesa","Convidado olhando para o lado, sorrindo","70mm",1],
+   ["Risada e aplauso na mesa","Esperar o momento, não pedir","24-70",0]
+ ],[["4572_19","Drink gelo"],["4572_20","Taça brinde"],["4572_25","Vinho servido"],["4572_18","Mesa detalhe"],["4572_21","Prato whip"],["4572_22","Retrato mesa"],["4572_27","Risada"]]],
+
+ ["G","Fechamento","O final das duas refs: salão cheio visto de cima e a cartela de logo sobre luzes desfocadas.",["11mm","35mm"],[
+   ["Geral cheio, mesmo quadro do bloco B","Antes e depois para o Henry","11mm",1],
+   ["Geral do jantar ou do salão do alto","Subir num degrau ou escada","11mm",1],
+   ["Plates de bokeh para a cartela","10s de luzes totalmente desfocadas, girando o foco devagar. Fazer 3 ou 4","35mm",1],
+   ["Convidados saindo / fachada no fim","Fecha o ciclo da abertura","24-70",0],
+   ["Transições: push-in no preto da lataria","Entrar no preto e sair no preto, para corte seamless","RS5",0]
+ ],[["4572_23","Geral jantar"],["4571_25","Geral salão"],["4571_26","Cartela bokeh"],["4572_28","Cartela"]]]
+];
+
+const SPEC=[
+ ["Orientação","Vertical 9:16","RS5 em modo vertical. No tripé, se não der para girar, gravar na horizontal só as falas e o Henry recorta"],
+ ["Normal","4K 24p · 1/50","Falas, gerais e planos com áudio"],
+ ["Slow","4K 60p · 1/120","Carro, drink, brinde, mãos. Para as rampas até 37%. Lembrar que o 4K60 da a7 IV tem crop"],
+ ["Perfil","S-Cinetone","A noite é escura e a entrega é amanhã: o S-Cinetone aguenta melhor a sombra e o Henry não precisa converter log"],
+ ["Balanço","Manual · ~3200–3600K","Travado na luz quente do salão. Nunca no automático, senão cada plano fica de uma cor"],
+ ["Filtro","Pro-Mist","Para a halation das refs. ND só se precisar segurar f/1.4 em luz forte"],
+ ["Foco","AF rosto/olho","Nos convidados. MF com peaking nos detalhes do carro"],
+ ["11mm","Modo APS-C","É lente APS-C; no full frame vigneta"]
+];
+
+const KIT=[
+ ["Câmera",[["a7 IV + 2 baterias 100%",1],["Carregador + cabo USB-C",1],["Cartões formatados e com espaço",1],["Sensor e lentes limpos",0]]],
+ ["Lentes & filtros",[["11mm f1.8",1],["35mm f1.4",1],["24-70 f2.8",1],["Pro-Mist + ND + CPL",0]]],
+ ["Movimento",[["Gimbal RS5 carregado",1],["Tripé de cabeça fluida",1],["Ventosa (plano no carro, se rolar)",0]]],
+ ["Áudio",[["Rode VideoMicro 2 com pilha",1],["Celular com app de gravador (backup)",1],["Cabo P2 para a mesa de som",0]]],
+ ["Descarga",[["MacBook carregado",1],["SSD externo",1],["Carregador do Mac",0]]],
+ ["Look",[["Roupa preta (some nos reflexos)",1],["Garrafinha d'água",0]]]
+];
+
+const HENRY=[
+ ["Descarregar os cartões no SSD e no Mac (2 cópias)","Só formatar depois de conferir as duas",1],
+ ["Pastas por bloco","BYD_0212 / A_CHEGADA · B_ESPACO · C_CARRO · D_GENTE · E_FALAS · F_MESA · G_FECHAMENTO · AUDIO",1],
+ ["Subir no Drive e mandar o link pro Henry","Começar a subir já no evento, se der tempo",1],
+ ["Mandar o link deste roteiro + os 2 vídeos de ref","Ele vê o ritmo e os planos",1],
+ ["Logos BYD e McLarty Maia em PNG","Para a assinatura do rodapé e a cartela final. Pedir para o cliente",1],
+ ["Marcar o horário das melhores falas","Anotar no celular durante o evento",0],
+ ["Passar perfil e fps","S-Cinetone · 24p e 60p (60p para rampas)",0]
+];
+
+const $=s=>document.querySelector(s);
+let st={};try{st=JSON.parse(localStorage.getItem('byd0212')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('byd0212',JSON.stringify(st))}catch(e){}};
+const item=(id,t,d,tag,must)=>`<li class="shot${st[id]?' done':''}" data-id="${id}"><i class="box"></i><div><b>${t}</b>${d?`<span>${d}</span>`:''}</div>${tag!==null?`<em class="tag${must?' must':''}">${must?'● ':''}${tag||''}</em>`:''}</li>`;
+
+$('#blocos').innerHTML=BLOCOS.map(([k,t,p,lens,shots,refs])=>`
+ <div class="bloco rv">
+  <div class="hd"><span class="mono">(Bloco ${k})</span><h3>${t}<span class="dot">.</span></h3><p>${p}</p><div class="lens">${lens.map(l=>`<span>${l}</span>`).join('')}</div></div>
+  <div><ul class="shots">${shots.map((s,i)=>item(k+i,s[0],s[1],s[2],s[3])).join('')}</ul>
+   <div class="reel">${refs.map(r=>`<figure><img src="${R}${r[0]}.jpg" alt="${r[1]}" loading="lazy" data-c="${r[1]} · Ref ${r[0].startsWith('4571')?'A':'B'}"><figcaption>${r[1]}<br>Ref ${r[0].startsWith('4571')?'A':'B'}</figcaption></figure>`).join('')}</div>
+  </div>
+ </div>`).join('');
+
+$('#specT').innerHTML=SPEC.map(x=>`<div class="row"><b>${x[0]}</b><em>${x[1]}</em><span>${x[2]}</span></div>`).join('');
+
+$('#kitL').innerHTML=`<div class="grid3">${KIT.map(([g,its],gi)=>`<div class="card rv"><span class="mono">(${g})</span><ul class="shots" style="margin-top:12px">${its.map((x,i)=>item('k'+gi+i,x[0],'',x[1]?'':null,x[1])).join('')}</ul></div>`).join('')}</div>`;
+
+$('#henryL').innerHTML=`<ul class="shots rv">${HENRY.map((x,i)=>item('h'+i,x[0],x[1],'',x[2])).join('')}</ul>`;
+
+function prog(){const all=document.querySelectorAll('.shot'),d=document.querySelectorAll('.shot.done');$('#progT').textContent=`${d.length} / ${all.length}`;$('#progB').style.width=(all.length?d.length/all.length*100:0)+'%'}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.shot');if(s){s.classList.toggle('done');st[s.dataset.id]=s.classList.contains('done');save();prog();return}
+  const im=e.target.closest('.reel img');if(im){$('#lb img').src=im.src;$('#lb p').textContent=im.dataset.c;$('#lb').classList.add('on');return}
+  if(e.target.closest('#lb')){$('#lb').classList.remove('on')}
+});
+$('#reset').onclick=e=>{e.preventDefault();if(!confirmReset())return;st={};save();document.querySelectorAll('.shot.done').forEach(x=>x.classList.remove('done'));prog()};
+let armed=false;function confirmReset(){if(armed)return true;armed=true;$('#reset').textContent='Toque de novo para zerar';setTimeout(()=>{armed=false;$('#reset').textContent='Zerar marcações ↺'},2500);return false}
+prog();
+
+/* contagem até 18h30 */
+function cd(){const n=new Date(),t=new Date('2026-12-02T18:30:00-03:00'),m=Math.round((t-n)/60000);
+  $('#countdown').textContent=m>0?`Faltam ${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`:(m>-300?'● Gravando':'Captação feita');}
+cd();setInterval(cd,30000);
+
+/* mensagem pro Henry */
+const msg=`Henry! Material da BYD (McLarty Maia Pinheiros, 02/12) subindo no Drive, separado por bloco.
+Ref: os dois filmes da McLarty Maia (Range Rover e MINI). Vertical 9:16, low-key e quente, marca + McLarty no rodapé e cartela de logo no fim (os plates de bokeh estão no G_FECHAMENTO).
+Gravei em S-Cinetone, 24p nas falas e 60p nos detalhes para as rampas. O áudio das falas está na pasta AUDIO.
+Roteiro com todos os planos: ${location.href.split('#')[0]}
+Entrega amanhã 🙏`;
+$('#msgHenry').textContent=msg;
+const copy=(t,b,l)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent=l,1800)}).catch(()=>{})};
+$('#copyMsg').onclick=e=>copy(msg,e.currentTarget,'Copiar mensagem');
+$('#copyLink').onclick=e=>{e.preventDefault();copy(location.href.split('#')[0],e.currentTarget,'Copiar link deste roteiro')};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv,.cut').forEach(el=>io.observe(el));
+requestAnimationFrame(()=>document.querySelectorAll('.hero .cut,.hero .rv').forEach(el=>el.classList.add('in')));
+</script>
+</body>
+</html>
