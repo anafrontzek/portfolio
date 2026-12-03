@@ -251,7 +251,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .cr-tabs button{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-stretch:110%;font-size:15px;transition:.25s}
 .cr-tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .cr-tabs button:not(.on):hover{border-color:var(--fg)}
-.cr-cases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:6px 0 28px;border-top:1px solid var(--line);padding-top:18px}
+.cr-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:6px 0 28px;border-top:1px solid var(--line);padding-top:18px}
 .cr-cases button{text-align:left;display:flex;flex-direction:column;gap:8px;opacity:.5;transition:opacity .3s}
 .cr-cases button:hover,.cr-cases button.on{opacity:1}
 .cr-cases .th{aspect-ratio:16/9;overflow:hidden;background:var(--bg2);position:relative;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .3s}
@@ -263,7 +263,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 @media(max-width:900px){.cr-cases{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}.cr-cases::-webkit-scrollbar{display:none}.cr-cases button{flex:none;width:44vw;scroll-snap-align:start}}
 .case.vert{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
 .case.vert .vid{aspect-ratio:9/16}
-.case .vid video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.case .vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .igb{margin-bottom:18px}
 .iglinks{display:flex;gap:16px;flex-wrap:wrap;margin:-6px 0 0}
 .p-ig{grid-column:1/-1;margin-top:28px;max-width:760px}
@@ -347,7 +347,8 @@ body.lock .stage{visibility:hidden}
 .vids.h{grid-template-columns:1fr}
 .vids.v{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),360px));justify-content:center}
 .vbox{position:relative;width:100%;background:var(--bg2)}
-.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox video{object-fit:contain;background:#000;display:block}
 .gx{position:relative;margin:0 calc(-1*var(--pad));user-select:none}
 .gx-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(76vh,860px);padding:0 12vw;scroll-behavior:smooth;overscroll-behavior-x:contain}
 .gx-track::-webkit-scrollbar{display:none}
@@ -560,8 +561,8 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div id="project" aria-hidden="true"></div>
 <div id="lightbox"><img alt=""></div>
 
-<script src="data.js?v=18"></script>
-<script src="aspect.js?v=12"></script>
+<script src="data.js?v=19"></script>
+<script src="aspect.js?v=13"></script>
 <script>
 (function(){
 const W = window.WORKS.map((r,i)=>({slug:r[0],title:r[1],year:r[2],thumb:u(r[3]),vids:r[4]||[],imgs:(r[5]||[]).map(u),desc:r[6]||"",feat:r[7]||0}));
@@ -597,8 +598,8 @@ function applyLang(){
 const kind=w=>w.vids.length&&w.imgs.length?t("photoVideo"):w.vids.length?t("video"):t("photo");
 
 /* ---------- números do Instagram (insights) ---------- */
-const IG={DOKE8uqAJ81:[2971649,173119,259,555,333],DPUje8nksGy:[17122,484,44,51,41],DQphuMiAGTZ:[16035,878,74,65,67],DRfoRzokvm4:[16213,296,11,12,10],"DSC6eP-AK25":[20742,722,58,11,26],DUEjswtADPP:[28994,1001,108,72,74],Dav_8pigRUl:[16204,929,46,58,47],DbbwA08FoSw:[0,678,16,17,10],DclojnahACC:[12296,527,44,32,44],DcwlBTUFhqH:[10411,551,43,15,11],DdB9V2Lxt3W:[5988,353,30,20,9],DdmfOFqR0SY:[5407,291,30,22,19],Deh39kJTf4J:[51952,3542,179,252,219],DeuzYg3GZ4q:[21027,842,29,17,21,"fordbrasil"],DfetcL_lqsR:[55074,6808,77,345,254],DgI6B1_BTeu:[9573,625,65,26,17],DHtkDUHyFlK:[19348,817,102,19,45],DWUooT0klZK:[26647,1001,15,46,45,"eurobikeoficial"],DaB5ibZjMCc:[18952,840,92,16,25],DekJaUMlmtJ:[6466,364,10,8,4],DM82LIYMeWV:[66409,855,25,19,42,"pedrospina"],DNbmXtgyAQb:[47469,702,27,10,9],DTJnf75DCAB:[26854,412,39,11,12],DXkJwZxFqjL:[14655,770,60,21,15]};
-const IGP={"fia-wec-6-horas-de-sao-paulo-ford-1":["Dav_8pigRUl","DdmfOFqR0SY"],"fia-wec-6-horas-de-sao-paulo-ford":["DbbwA08FoSw","DeuzYg3GZ4q"],"expedicao-ford-bronco":["DPUje8nksGy"],"expedicao-ford-tremor":["DQphuMiAGTZ"],"fotografia-expedicao-ford-tremor":["DRfoRzokvm4"],"mustang-dark-horse-ford":["DOKE8uqAJ81"],"fotografia-mustang-dark-horse":["DSC6eP-AK25"],"ready-set-ford":["DUEjswtADPP"],"f1-w-ford":["DfetcL_lqsR"],"festival-interlagos-reels-ford":["DclojnahACC","DdB9V2Lxt3W"],"festival-interlagos-ford":["DcwlBTUFhqH"],"backstage-mustang-dark-horse-ford":["DNbmXtgyAQb","DM82LIYMeWV"],"mustang-dark-horse-natal-2025":["DTJnf75DCAB"],"lancamento-ferrari-12cilindri":["DHtkDUHyFlK"],"bmw-m2cs-eurobike-magazine":["DWUooT0klZK"],"cadillac-brasil":["DaB5ibZjMCc","DekJaUMlmtJ"],"making-of-62-anos-mustang-ford":["DXkJwZxFqjL"]};
+const IG={DOKE8uqAJ81:[2971649,173119,259,555,333],DPUje8nksGy:[17122,484,44,51,41],DQphuMiAGTZ:[16035,878,74,65,67],DRfoRzokvm4:[16213,296,11,12,10],"DSC6eP-AK25":[20742,722,58,11,26],DUEjswtADPP:[28994,1001,108,72,74],Dav_8pigRUl:[16204,929,46,58,47],DbbwA08FoSw:[0,678,16,17,10],DclojnahACC:[12296,527,44,32,44],DcwlBTUFhqH:[10411,551,43,15,11],DdB9V2Lxt3W:[5988,353,30,20,9],DdmfOFqR0SY:[5407,291,30,22,19],Deh39kJTf4J:[51952,3542,179,252,219],DeuzYg3GZ4q:[21027,842,29,17,21,"fordbrasil"],DfetcL_lqsR:[55074,6808,77,345,254],DgI6B1_BTeu:[11991,723,69,30,38],DHtkDUHyFlK:[19348,817,102,19,45],DWUooT0klZK:[26647,1001,15,46,45,"eurobikeoficial"],DaB5ibZjMCc:[18952,840,92,16,25],DekJaUMlmtJ:[6466,364,10,8,4],DM82LIYMeWV:[66409,855,25,19,42,"pedrospina"],DNbmXtgyAQb:[47469,702,27,10,9],DTJnf75DCAB:[26854,412,39,11,12],DXkJwZxFqjL:[14655,770,60,21,15],DfNnKh5mi43:[0,607,19,0,0,"fordbrasil"],DfPlviYNsDB:[0,634,12,0,83,"fordbrasil"],DfpyFentw87:[0,350,19,0,88,"fordbrasil"],DgQf6GhowvK:[0,298,12,0,0,"fordbrasil"],DgVzBghh8Nm:[0,423,22,0,24,"fordbrasil"],DgdpiakoyTE:[0,754,13,0,0,"fordbrasil"]};
+const IGP={"fia-wec-6-horas-de-sao-paulo-ford-1":["Dav_8pigRUl","DdmfOFqR0SY"],"fia-wec-6-horas-de-sao-paulo-ford":["DbbwA08FoSw","DeuzYg3GZ4q"],"expedicao-ford-bronco":["DPUje8nksGy"],"expedicao-ford-tremor":["DQphuMiAGTZ"],"fotografia-expedicao-ford-tremor":["DRfoRzokvm4"],"mustang-dark-horse-ford":["DOKE8uqAJ81"],"fotografia-mustang-dark-horse":["DSC6eP-AK25"],"ready-set-ford":["DUEjswtADPP"],"f1-w-ford":["DfetcL_lqsR"],"festival-interlagos-reels-ford":["DclojnahACC","DdB9V2Lxt3W"],"festival-interlagos-ford":["DcwlBTUFhqH"],"backstage-mustang-dark-horse-ford":["DNbmXtgyAQb","DM82LIYMeWV"],"mustang-dark-horse-natal-2025":["DTJnf75DCAB"],"lancamento-ferrari-12cilindri":["DHtkDUHyFlK"],"bmw-m2cs-eurobike-magazine":["DWUooT0klZK"],"cadillac-brasil":["DaB5ibZjMCc","DekJaUMlmtJ"],"making-of-62-anos-mustang-ford":["DXkJwZxFqjL"],"nascar-brasilia-ford":["DgVzBghh8Nm"],"fotografia-nascar-brasilia-ford":["DgdpiakoyTE"],"nascar-chapeco-ford":["DfPlviYNsDB","DfpyFentw87"],"fotografia-nascar-chapeco-ford":["DfNnKh5mi43","DgQf6GhowvK"],"backstage-cyberpunk-edgerunners":["DgI6B1_BTeu"]};
 const igUrl=c=>`https://www.instagram.com/${IG[c][5]?IG[c][5]+"/":""}p/${c}/`;
 const nfmt=n=>{const en=LANG==="en";if(n>=1e6)return (+(n/1e6).toFixed(2)).toString().replace(".",en?".":",")+(en?"M":" mi");if(n>=1e4)return (Math.round(n/100)/10).toString().replace(".",en?".":",")+(en?"K":" mil");return n.toLocaleString(en?"en-US":"pt-BR")};
 const nfh=n=>{const s=nfmt(n),m=s.match(/^([\d.,]+)\s?(mi|mil|M|K)$/);return m?`${m[1]}<span class="u">${m[2]}</span>`:s};
@@ -608,18 +609,18 @@ function igBlock(codes){codes=[...new Set(codes)].filter(c=>IG[c]);if(!codes.len
   return `<div class="igb"><span class="mono mute">${LANG==="en"?"On Instagram":"No Instagram"}${codes.length>1?(LANG==="en"?` · ${codes.length} posts`:` · ${codes.length} posts somados`):""}</span><div class="metrics" style="margin-top:10px">${t.map((v,i)=>v?`<div><b>${nfh(v)}</b><span class="mono mute">${MLBL[i][LANG]}</span></div>`:"").join("")}</div><div class="iglinks mono">${codes.map((c,i)=>`<a class="open" href="${igUrl(c)}" target="_blank" rel="noopener">${codes.length>1?(LANG==="en"?"Post ":"Post ")+(i+1):(LANG==="en"?"See post":"Ver post")} ↗</a>`).join("")}</div></div>`}
 /* ---------- áreas ---------- */
 const AREAS=[
- ["auto","Automotivo","Automotive",/ford|mustang|bronco|tremor|porsche|911|gt3|gt2|bmw|audi|f1|byd|sealion|cadillac|abarth|subaru|wrx|honda|s2000|civic|veneron|jdm|drift|selfmeet|select-car|racing|velozes|wekfest|midnight|motorgrid|hb20|ferrari|cf-moto|wec|interlagos|split-customs|eclipse|soukoukai|carro-baixo|furiozza|mkstreet|autoconcept|tcr|classic-series|reuniao-off|piaz|ballas|macan|bexp/],
- ["marcas","Grandes marcas","Major brands",/ford|mustang|bronco|tremor|cadillac|ferrari|bmw|audi|porsche|byd|nike|campari|hellmans|kings|abarth|cf-moto|subaru|hb20/],
+ ["auto","Automotivo","Automotive",/ford|mustang|bronco|tremor|porsche|911|gt3|gt2|bmw|audi|f1|byd|sealion|cadillac|abarth|subaru|wrx|honda|s2000|civic|veneron|jdm|drift|selfmeet|select-car|racing|velozes|wekfest|midnight|motorgrid|hb20|ferrari|cf-moto|wec|interlagos|split-customs|eclipse|soukoukai|carro-baixo|furiozza|mkstreet|autoconcept|tcr|classic-series|reuniao-off|piaz|ballas|macan|bexp|nascar/],
+ ["marcas","Grandes marcas","Major brands",/ford|mustang|bronco|tremor|cadillac|ferrari|bmw|audi|porsche|byd|nike|campari|hellmans|kings|abarth|cf-moto|subaru|hb20|cyberpunk/],
  ["moda","Moda","Fashion",/fashion|zafira|ballas|difee|desfile|luchiari|kings|nike|well-collective|fenzi|classic-series|poka-pala/],
  ["musica","Música","Music",/batalha|bda|cynthia|carla-sol|corazon|catherine|videoclipe|atividade|anjosbaratas|pocah|poka-pala|interestadual/],
- ["eventos","Eventos","Events",/aftermovie|jdm-culture|selfmeet|select-car|wekfest|midnight|velozes|festival|wec|racing-track|reuniao-off|bexp|lancamento|porsche-cup|copa-hb20|motorgrid|bda|batalha|interestadual|pocah|furiozza|travessia|kitesurf|desfile|gt-series|aniversario/],
- ["pub","Publicidade","Advertising",/ford|byd|cadillac|abarth|cf-moto|kings|nike|campari|hellmans|bem-bolado|mimos|sao-gualter|brasedo|paito|veneron|eurobike|fenzi|classic-series|split-customs|zafira|subaru|teaser|publicidade|ferrari|audi|raio-x|macan/],
+ ["eventos","Eventos","Events",/aftermovie|jdm-culture|selfmeet|select-car|wekfest|midnight|velozes|festival|wec|racing-track|reuniao-off|bexp|lancamento|porsche-cup|copa-hb20|motorgrid|bda|batalha|interestadual|pocah|furiozza|travessia|kitesurf|desfile|gt-series|aniversario|nascar/],
+ ["pub","Publicidade","Advertising",/ford|byd|cadillac|abarth|cf-moto|kings|nike|campari|hellmans|bem-bolado|mimos|sao-gualter|brasedo|paito|veneron|eurobike|fenzi|classic-series|split-customs|zafira|subaru|teaser|publicidade|ferrari|audi|raio-x|macan|cyberpunk/],
  ["backstage","Backstage","Backstage",/backstage|lembrancas|still-para-videoclipe|natal-2025|making-of/],
  ["ensaio","Ensaios","Creative shoots",/after-a-break-up/],
  ["autoral","Autoral","Personal",/bariloche|semelhantes|demo-reel|postcards|best-of/]];
 const areasOf=w=>{const a=AREAS.filter(x=>x[3].test(w.slug)).map(x=>x[0]);return a.length?a:["autoral"]};
 const areaName=k=>{const a=AREAS.find(x=>x[0]===k);return LANG==="en"?a[2]:a[1]};
-const CLIENTS=[[/ford|mustang|bronco|tremor/,"Ford"],[/byd/,"BYD"],[/cadillac/,"Cadillac"],[/abarth/,"Abarth · Fiat"],[/cf-moto/,"CF Moto"],[/kings/,"Kings Sneakers"],[/nike/,"Well Collective · Nike"],[/campari/,"Campari"],[/hellmans/,"Hellmann's · NBA · BDA"],[/eurobike/,"Eurobike Magazine"],[/paito/,"Paito Imports & Antunes Custom"],[/veneron/,"Veneron"],[/jdm/,"JDM Culture"],[/selfmeet/,"Selfmeet"],[/motorgrid/,"Motorgrid"],[/midnight/,"Midnight Club"],[/batalha|bda/,"Batalha da Aldeia"],[/porsche-cup/,"Porsche Cup Brasil"],[/hb20/,"Hyundai"],[/ferrari/,"Ferrari"],[/fenzi/,"Fenzi"],[/classic-series/,"Classic Series"],[/difee/,"Difee Cult"],[/bem-bolado/,"Bem Bolado"],[/mimos/,"Mimos"],[/sao-gualter/,"São Gualter"],[/brasedo/,"Brasero · WorldClass"],[/piaz/,"Valentina Piaz"],[/zafira/,"Záfira"],[/ballas/,"Ballas Club"],[/autoconcept/,"AutoConcept · Motakulture"],[/split-customs/,"Split Customs"],[/subaru/,"Subaru"],[/semelhantes/,"Semelhantes"],[/macan/,"Igor Finzi"]];
+const CLIENTS=[[/ford|mustang|bronco|tremor/,"Ford"],[/byd/,"BYD"],[/cadillac/,"Cadillac"],[/abarth/,"Abarth · Fiat"],[/cf-moto/,"CF Moto"],[/kings/,"Kings Sneakers"],[/nike/,"Well Collective · Nike"],[/campari/,"Campari"],[/hellmans/,"Hellmann's · NBA · BDA"],[/eurobike/,"Eurobike Magazine"],[/paito/,"Paito Imports & Antunes Custom"],[/veneron/,"Veneron"],[/jdm/,"JDM Culture"],[/selfmeet/,"Selfmeet"],[/motorgrid/,"Motorgrid"],[/midnight/,"Midnight Club"],[/batalha|bda/,"Batalha da Aldeia"],[/porsche-cup/,"Porsche Cup Brasil"],[/hb20/,"Hyundai"],[/ferrari/,"Ferrari"],[/fenzi/,"Fenzi"],[/classic-series/,"Classic Series"],[/difee/,"Difee Cult"],[/bem-bolado/,"Bem Bolado"],[/mimos/,"Mimos"],[/sao-gualter/,"São Gualter"],[/brasedo/,"Brasero · WorldClass"],[/piaz/,"Valentina Piaz"],[/zafira/,"Záfira"],[/ballas/,"Ballas Club"],[/autoconcept/,"AutoConcept · Motakulture"],[/split-customs/,"Split Customs"],[/subaru/,"Subaru"],[/semelhantes/,"Semelhantes"],[/macan/,"Igor Finzi"],[/cyberpunk/,"CD Projekt Red"]];
 const clientOf=w=>{const c=CLIENTS.find(x=>x[0].test(w.slug));return c?c[1]:""};
 const splitDesc=d=>{const cr=[],tx=[];(d||"").split("\n").forEach(l=>{const m=l.match(/^([^:]{2,48}):\s*(.+)$/);if(m&&!/https?$/i.test(m[1]))cr.push([m[1].trim(),m[2].trim()]);else if(l.trim())tx.push(l)});return {cr,tx:tx.join("\n")}};
 function tags(w){const t=[],T=w.title.toLowerCase();
@@ -669,6 +670,8 @@ const BR=["Ford","BYD","Cadillac","Abarth","Porsche Cup","Ferrari","Audi","BMW",
 const WS=Object.fromEntries(W.map(w=>[w.slug,w]));
 const CR=[
  {b:"Ford",lbl:{pt:"Creator Ford",en:"Ford creator"},match:/ford|mustang|bronco|tremor/,cases:[
+  {s:"nascar-brasilia-ford",ph:"fotografia-nascar-brasilia-ford",n:{pt:"NASCAR Brasília · Rafa Ferreira",en:"NASCAR Brasília · Rafa Ferreira"},pl:"Brasília, DF",ro:{pt:"Cobertura da piloto no dia da corrida: reels, stories e fotos",en:"Race-day driver coverage: reels, stories and photos"},d:[{pt:"reel trend static shots",en:"static shots trend reel"},{pt:"reel real time",en:"real-time reel"},{pt:"combo de stories",en:"stories set"}]},
+  {s:"nascar-chapeco-ford",ph:"fotografia-nascar-chapeco-ford",vert:1,n:{pt:"NASCAR Chapecó · Rafa Ferreira",en:"NASCAR Chapecó · Rafa Ferreira"},pl:"Chapecó, SC",ro:{pt:"Direção, captação e edição da cobertura da 8ª etapa",en:"Direction, filming and editing of round 8 coverage"},d:[{pt:"reel residual",en:"recap reel"},{pt:"stories da corrida",en:"race stories"}]},
   {s:"fia-wec-6-horas-de-sao-paulo-ford-1",ph:"fia-wec-6-horas-de-sao-paulo-ford",n:{pt:"FIA WEC · 6 Horas de São Paulo",en:"FIA WEC · 6 Hours of São Paulo"},pl:"Interlagos, SP",ro:{pt:"Captação, edição, entrevista com piloto e legendas",en:"Filming, editing, driver interview and captions"},d:[{pt:"filme da experiência",en:"experience film"},{pt:"entrevista com piloto",en:"driver interview"}]},
   {s:"expedicao-ford-bronco",ph:"fotografia-expedicao-ford-bronco",n:{pt:"Expedição Ford Bronco",en:"Ford Bronco Expedition"},pl:"Poços de Caldas, MG",ro:{pt:"Produção, direção e roteiro",en:"Production, direction and script"},d:[{pt:"filme da expedição",en:"expedition film"}]},
   {s:"expedicao-ford-tremor",ph:"fotografia-expedicao-ford-tremor",n:{pt:"Expedição Ford Tremor",en:"Ford Tremor Expedition"},ro:{pt:"Produção, direção, roteiro, edição e color",en:"Production, direction, script, editing and color"},d:[{pt:"filme da expedição",en:"expedition film"}]},
@@ -677,7 +680,8 @@ const CR=[
   {s:"f1-w-ford",pl:"Interlagos, SP",n:{pt:"F1 com a Ford",en:"F1 with Ford"},ro:{pt:"Fotografia da experiência",en:"Experience photography"},d:[]},
   {s:"festival-interlagos-reels-ford",ph:"festival-interlagos-ford",xv:"festival-interlagos-frames-ford",n:{pt:"Festival Interlagos",en:"Interlagos Festival"},pl:"Interlagos, SP",ro:{pt:"Reels, frames verticais e fotos",en:"Reels, vertical frames and photos"},d:[]}]},
  {b:"CD Projekt Red",lbl:{pt:"CD Projekt Red",en:"CD Projekt Red"},cases:[
-  {mp4:"cyberpunk.mp4",igc:["Deh39kJTf4J","DgI6B1_BTeu"],poster:"imagens/creator/cyberpunk-capa.jpg?v=2",vert:1,n:{pt:"Cyberpunk: Edgerunners · 2ª temporada",en:"Cyberpunk: Edgerunners · Season 2"},y:"2026",pl:"São Paulo, SP",ro:{pt:"Direção e produção da ação de divulgação",en:"Direction and production of the launch content"},team:"Henry Majolo (DF) · Sorriso (câmera) · Mat (assist.)",d:[{pt:"vídeo vertical de divulgação",en:"vertical launch video"},{pt:"reel de bastidores do processo criativo",en:"behind-the-scenes reel"}]}]}];
+  {mp4:"cyberpunk.mp4",igc:["Deh39kJTf4J"],poster:"imagens/creator/cyberpunk-capa.jpg?v=2",vert:1,n:{pt:"Cyberpunk: Edgerunners · 2ª temporada",en:"Cyberpunk: Edgerunners · Season 2"},y:"2026",pl:"São Paulo, SP",ro:{pt:"Direção e produção da ação de divulgação",en:"Direction and production of the launch content"},team:"Henry Majolo (DF) · Sorriso (câmera) · Mat (assist.)",d:[{pt:"vídeo vertical de divulgação",en:"vertical launch video"}]},
+  {s:"backstage-cyberpunk-edgerunners",igc:["DgI6B1_BTeu"],n:{pt:"Bastidores · processo criativo",en:"Behind the scenes · creative process"},pl:"São Paulo, SP",ro:{pt:"Direção e edição do vídeo de bastidores",en:"Direction and editing of the behind-the-scenes video"},team:"Henry Majolo (DF) · Sorriso (câmera) · Mat (assist.)",d:[{pt:"reel de bastidores (4:3)",en:"behind-the-scenes reel (4:3)"}]}]}];
 let crB=0,crC=0;
 const L=o=>o?(o[LANG]||o.pt):"";
 function crTot(){const c=CR[crB];const ws=c.match?W.filter(w=>c.match.test(w.slug)):[];
@@ -692,7 +696,8 @@ function renderCreator(){
   const yt=w&&w.vids.find(v=>v.startsWith("yt:"));
   const met=igBlock(k.igc||[k.s,k.ph,k.xv].filter(Boolean).flatMap(x=>IGP[x]||[]));
   $("#crcase").classList.toggle("vert",!!k.vert);
-  const vid=k.mp4?`<div class="vid"><video controls playsinline preload="none" poster="${k.poster}" controlslist="nodownload" src="${k.mp4}"></video></div>`:k.soon?`<div class="vid soon"><div><span class="mono todo">⚠ ${LANG==="en"?"Add video link":"Falta o link do vídeo"}</span><p class="mono mute" style="margin-top:8px">${t("soonV")} — CD Projekt Red</p></div></div>`
+  const m4=!k.mp4&&w&&w.vids.find(v=>v.startsWith("mp4:"));
+  const vid=k.mp4||m4?`<div class="vid"><video controls playsinline preload="none" poster="${k.mp4?k.poster:m4.slice(4).replace(/\.mp4$/,".jpg")}" controlslist="nodownload" src="${k.mp4||m4.slice(4)}"></video></div>`:k.soon?`<div class="vid soon"><div><span class="mono todo">⚠ ${LANG==="en"?"Add video link":"Falta o link do vídeo"}</span><p class="mono mute" style="margin-top:8px">${t("soonV")} — CD Projekt Red</p></div></div>`
     :`<div class="vid" data-yt="${yt?yt.slice(3):""}" data-open="${w.slug}"><img src="${w.thumb}" alt="${esc(L(k.n))}"><span class="play mono">${yt?t("watch"):t("seePhotos")}</span></div>`;
   $("#crcase").innerHTML=`${vid}<div class="sheet"><span class="mono mute">${CR[crB].b}${w?" · "+w.year:k.y?" · "+k.y:""}</span><h3>${esc(L(k.n))}</h3>
    <dl class="mono"><dt>${t("client")}</dt><dd>${CR[crB].b}</dd>${k.pl?`<dt>${t("place")}</dt><dd>${k.pl}</dd>`:""}<dt>${t("role")}</dt><dd>${L(k.ro)}</dd>${k.team?`<dt>${LANG==="en"?"Team":"Equipe"}</dt><dd>${k.team}</dd>`:""}</dl>
@@ -764,7 +769,7 @@ function openProject(slug){
   const w=W[i],n=W[(i+1)%W.length];
   const gal=w.vids.length?w.imgs:w.imgs.filter(x=>x!==w.thumb);
   const hv=w.vids.filter(v=>!(window.ASPECT[v]>100)), vv=w.vids.filter(v=>window.ASPECT[v]>100);
-  const box=v=>`<div class="vbox" style="padding-bottom:${window.ASPECT[v]||56.25}%"><iframe loading="lazy" allowfullscreen allow="autoplay; fullscreen" title="${esc(w.title)}" src="${vsrc(v)}"></iframe></div>`;
+  const box=v=>v.startsWith("mp4:")?`<div class="vbox" style="padding-bottom:${window.ASPECT[v]||56.25}%"><video controls playsinline preload="none" controlslist="nodownload" poster="${v.slice(4).replace(/\.mp4$/,".jpg")}" src="${v.slice(4)}"></video></div>`:`<div class="vbox" style="padding-bottom:${window.ASPECT[v]||56.25}%"><iframe loading="lazy" allowfullscreen allow="autoplay; fullscreen" title="${esc(w.title)}" src="${vsrc(v)}"></iframe></div>`;
   P.innerHTML=`
    <div class="bar mono"><a href="#/" class="close" data-close>${t("back")}</a><span class="mute">${pad(i+1)} / ${W.length}</span></div>
    ${gal.length?'<div class="pc">':''}<div class="p-head">
