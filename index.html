@@ -562,7 +562,7 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div id="project" aria-hidden="true"></div>
 <div id="lightbox"><img alt=""></div>
 
-<script src="data.js?v=22"></script>
+<script src="data.js?v=23"></script>
 <script src="aspect.js?v=13"></script>
 <script>
 (function(){
@@ -769,12 +769,13 @@ function openProject(slug){
   const i=W.findIndex(w=>w.slug===slug);if(i<0)return closeProject();
   const w=W[i],n=W[(i+1)%W.length];
   const gal=w.vids.length?w.imgs:w.imgs.filter(x=>x!==w.thumb);
+  const side=gal.length||w.vids.length;
   const hv=w.vids.filter(v=>!(window.ASPECT[v]>100)), vv=w.vids.filter(v=>window.ASPECT[v]>100);
   const box=v=>v.startsWith("mp4:")?`<div class="vbox" style="padding-bottom:${window.ASPECT[v]||56.25}%"><video controls playsinline preload="none" controlslist="nodownload" poster="${v.slice(4).replace(/\.mp4$/,".jpg")}" src="${v.slice(4)}"></video></div>`:`<div class="vbox" style="padding-bottom:${window.ASPECT[v]||56.25}%"><iframe loading="lazy" allowfullscreen allow="autoplay; fullscreen" title="${esc(w.title)}" src="${vsrc(v)}"></iframe></div>`;
   P.innerHTML=`
    <div class="bar mono"><a href="#/" class="close" data-close>${t("back")}</a><span class="mute">${pad(i+1)} / ${W.length}</span></div>
-   ${gal.length?'<div class="pc">':''}<div class="p-head">
-     ${gal.length?`<span class="mono mute">${kind(w)}</span>`:""}<h1>${esc(w.title.split(" | ")[0])}${clientOf(w)&&!w.title.toLowerCase().includes(clientOf(w).split(" ")[0].toLowerCase())?`<span class="p-client">${esc(clientOf(w))}</span>`:""}</h1>
+   ${side?'<div class="pc">':''}<div class="p-head">
+     ${side?`<span class="mono mute">${kind(w)}</span>`:""}<h1>${esc(w.title.split(" | ")[0])}${clientOf(w)&&!w.title.toLowerCase().includes(clientOf(w).split(" ")[0].toLowerCase())?`<span class="p-client">${esc(clientOf(w))}</span>`:""}</h1>
      <div class="p-meta mono">${clientOf(w)?`<span class="mute">${t("client")}</span><span>${esc(clientOf(w))}</span>`:""}<span class="mute">${t("year")}</span><span>${w.year}</span><span class="mute">${t("area")}</span><span class="p-areas">${areasOf(w).map(a=>`<span>${areaName(a)}</span>`).join("")}</span><span class="mute">${t("type")}</span><span>${kind(w)}</span>${gal.length?`<span class="mute">${t("photos")}</span><span>${gal.length}</span>`:""}</div>
      ${IGP[w.slug]?`<div class="p-ig">${igBlock(IGP[w.slug])}</div>`:""}
      <div class="p-desc">${(()=>{const sd=splitDesc(w.desc);return (sd.tx?esc(sd.tx):(sd.cr.length?"":`<span class="mute">${kind(w)} — ${w.year}</span>`))+(sd.cr.length?`<div class="mono mute" style="margin:${sd.tx?"18px":"0"} 0 10px">${t("credits")}</div><dl class="credits">${sd.cr.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`:"")})()}</div>
@@ -784,7 +785,7 @@ function openProject(slug){
      ${hv.length?`<div class="vids h">${hv.map(box).join("")}</div>`:""}
      ${vv.length?`<div class="vids v">${vv.map(box).join("")}</div>`:""}
      ${gal.length?`<div class="gx" data-n="${gal.length}"><div class="gx-view"><div class="gx-track">${gal.map((s,k)=>`<div class="gx-s${k?"":" on"}"><img ${k<3?"":'loading="lazy" '}src="${s}" alt="${esc(w.title)} — foto ${k+1}"></div>`).join("")}</div><div class="gx-ov"><span class="mono mute">${pad(1)} — ${pad(gal.length)}</span><b>${esc(w.title)}</b></div></div><div class="gx-prog"><i style="width:${100/gal.length}%"></i></div><div class="gx-foot"><span class="gx-cnt mono">${pad(1)} / ${pad(gal.length)}</span><div class="gx-strip">${gal.map((s,k)=>`<img loading="lazy" src="${s}" alt="" data-k="${k}"${k?"":' class="on"'}>`).join("")}</div><div class="gx-nav"><button type="button" data-gx="-1" aria-label="Foto anterior">‹</button><button type="button" data-gx="1" aria-label="Próxima foto">›</button></div></div></div>`:""}
-   </div>${gal.length?'</div>':''}
+   </div>${side?'</div>':''}
    <div class="p-cta"><b>${t("ctaQ")}</b><a class="btn" href="#/" data-ctafrom="${w.slug}">${t("ctaB")}</a></div>
    <a class="next" href="#/trabalho/${n.slug}"><span class="mono mute">${t("next")}</span><div class="t">${esc(n.title)}</div></a>`;
   gxInit();P.scrollTop=0;P.classList.add("open");P.setAttribute("aria-hidden","false");document.body.classList.add("lock");
