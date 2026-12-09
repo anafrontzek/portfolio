@@ -1,0 +1,142 @@
+// Gera as páginas que o Google lê: /trabalho/<slug>/, /trabalhos/, páginas de serviço, sitemap.xml, robots.txt e 404.html
+// Uso: node seo/build.mjs   (rode sempre que mudar o data.js)
+import fs from "node:fs";import path from "node:path";import {fileURLToPath} from "node:url";
+import {SERVICOS} from "./servicos.mjs";
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),SITE="https://anafrontzek.com";
+const rd=f=>fs.readFileSync(path.join(ROOT,f),"utf8");
+const out=(f,s)=>{const p=path.join(ROOT,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s)};
+const window={};new Function("window",rd("data.js"))(window);new Function("window",rd("aspect.js"))(window);
+const home=rd("index.html");
+const grab=n=>{const m=home.match(new RegExp(`const ${n}=(\\[[\\s\\S]*?\\]);\\n`));if(!m)throw new Error("não achei "+n+" no index.html");return new Function("return "+m[1])()};
+const AREAS=grab("AREAS"),CLIENTS=grab("CLIENTS");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const u=s=>/^https?:/.test(s)?s:/^imagens\//.test(s)?"/"+s:window.CDN+s;
+const abs=s=>/^https?:/.test(s)?s:SITE+s;
+const W=window.WORKS.map(r=>({slug:r[0],title:r[1],year:r[2],raw:r[3],thumb:u(r[3]),vids:r[4]||[],imgs:r[5]||[],desc:r[6]||"",feat:r[7]||0}));
+const areasOf=w=>{const a=AREAS.filter(x=>x[3].test(w.slug)).map(x=>x[0]);return a.length?a:["autoral"]};
+const areaName=k=>AREAS.find(x=>x[0]===k)[1];
+const clientOf=w=>(CLIENTS.find(x=>x[0].test(w.slug))||[,""])[1];
+const kind=w=>w.vids.length&&w.imgs.length?"Vídeo e fotografia":w.vids.length?"Vídeo":"Fotografia";
+const nice=w=>w.title.replace(/\s+\|\s+/g," · ");
+const splitDesc=d=>{const cr=[],tx=[];d.split("\n").forEach(l=>{const m=l.match(/^([^:]{2,48}):\s*(.+)$/);if(m&&!/https?$/i.test(m[1]))cr.push([m[1].trim(),m[2].trim()]);else if(l.trim())tx.push(l.trim())});return {cr,tx}};
+// tamanho real da imagem (evita a página "pular" enquanto carrega)
+function size(rel){try{const b=fs.readFileSync(path.join(ROOT,rel));
+  if(b.toString("latin1",0,4)==="RIFF"){const t=b.toString("latin1",12,16);
+    if(t==="VP8X")return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];
+    if(t==="VP8L"){const v=b.readUInt32LE(21);return [(v&0x3fff)+1,((v>>14)&0x3fff)+1]}
+    return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff]}
+  if(b[0]===0xff){let i=2;while(i<b.length){const m=b[i+1],l=b.readUInt16BE(i+2);if(m>=0xc0&&m<=0xcf&&![0xc4,0xc8,0xcc].includes(m))return [b.readUInt16BE(i+7),b.readUInt16BE(i+5)];i+=2+l}}
+}catch(e){}return null}
+const img=(rel,alt,extra="")=>{const s=/^https?:/.test(rel)?null:size(rel.replace(/^\//,""));return `<img src="${esc(u(rel.replace(/^\//,"")))}" alt="${esc(alt)}"${s?` width="${s[0]}" height="${s[1]}"`:""} ${extra}>`};
+const cut=(s,n)=>{s=s.replace(/\s+/g," ").trim();if(s.length<=n)return s;return s.slice(0,n).replace(/\s+\S*$/,"").replace(/[,.;:\s]+$/,"")+"…"};
+
+const WA=t=>"https://wa.me/5511952412611?text="+encodeURIComponent(t);
+const PERSON={"@type":"Person","@id":SITE+"/#ana",name:"Ana Frontzek",url:SITE+"/",image:SITE+"/sobre-ana.jpg",jobTitle:["Filmmaker","Fotógrafa","Diretora"],sameAs:["https://www.instagram.com/anafrontzek/","https://www.linkedin.com/in/anafrontzek"]};
+const crumbs=l=>({"@type":"BreadcrumbList",itemListElement:l.map(([n,h],i)=>({"@type":"ListItem",position:i+1,name:n,item:SITE+h}))});
+const ld=g=>`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":g}).replace(/</g,"\\u003c")}</script>`;
+
+function page({url,title,desc,image,graph,body,cls="",noindex=false}){return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${SITE+url}">
+<meta name="robots" content="max-image-preview:large">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ana Frontzek">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE+url}">
+<meta property="og:image" content="${esc(abs(image))}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo/pagina.css?v=1">
+${graph?ld(graph):""}
+</head>
+<body${cls?` class="${cls}"`:""}>
+<header class="bar"><a href="/" aria-label="Ana Frontzek, página inicial"><img src="/logo_1.png" alt="Ana Frontzek" width="1200" height="535"></a>
+<nav class="mono" aria-label="Principal"><a href="/trabalhos/">Trabalhos</a><a class="hid" href="/filmmaker-sao-paulo/">Vídeo</a><a class="hid" href="/fotografa-sao-paulo/">Fotografia</a><a href="/#contato">Contato</a></nav></header>
+<main>
+${body}
+</main>
+<footer class="mono">
+<nav aria-label="Serviços">${SERVICOS.map(s=>`<a href="/${s.slug}/">${s.menu}</a>`).join("")}<a href="/trabalhos/">Todos os trabalhos</a></nav>
+<p><a href="mailto:contato@anafrontzek.com">contato@anafrontzek.com</a> · <a href="https://www.instagram.com/anafrontzek/" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/anafrontzek" rel="noopener">LinkedIn</a></p>
+<p class="mute">© 2026 Ana Frontzek · CNPJ 59.774.033/0001-31 · São Paulo, SP</p>
+</footer>
+</body>
+</html>
+`}
+const card=(w,h="h3")=>`<a class="card" href="/trabalho/${w.slug}/">${img(w.raw,`${nice(w)}: ${kind(w).toLowerCase()} de Ana Frontzek`,'loading="lazy"')}<span class="mono mute">${w.year} · ${areaName(areasOf(w)[0])}</span><${h}>${esc(nice(w))}</${h}></a>`;
+const crumbHtml=l=>`<nav class="crumb mono mute" aria-label="Você está em">${l.map(([n,h],i)=>i<l.length-1?`<a href="${h}">${esc(n)}</a> / `:`<span>${esc(n)}</span>`).join("")}</nav>`;
+
+/* ---------- páginas de trabalho ---------- */
+const vbox=(v,w,i)=>{const pb=window.ASPECT[v]||56.25,t=`${nice(w)}, vídeo ${i+1}`;
+  const inner=v.startsWith("mp4:")?`<video controls playsinline preload="none" poster="/${v.slice(4).replace(/\.mp4$/,".jpg")}" src="/${v.slice(4)}" title="${esc(t)}"></video>`
+   :`<iframe loading="lazy" allowfullscreen allow="autoplay; fullscreen" title="${esc(t)}" src="${esc(v.startsWith("yt:")?`https://www.youtube-nocookie.com/embed/${v.slice(3)}?rel=0&playsinline=1`:/^https?:/.test(v)?v:`https://www-ccv.adobe.io/v1/player/ccv/${v}/embed?bgcolor=%230a0a0a&lazyLoading=true&api_key=BehancePro2View`)}"></iframe>`;
+  return `<div class="v${pb>100?" vert":""}" style="aspect-ratio:100/${pb}">${inner}</div>`};
+for(const w of W){
+  const url=`/trabalho/${w.slug}/`,T=nice(w),{cr,tx}=splitDesc(w.desc),ar=areasOf(w),cl=clientOf(w),k=kind(w);
+  const has=/v[ií]deo|film|reel|fotografia|fotos|capta|backstage|making/i.test(T);
+  const title=`${T}${has?"":`: ${k.toLowerCase()}`} | Ana Frontzek`;
+  const lead=tx.join(" ").replace(/@/g,"");
+  const auto=`${k} de ${w.year} por Ana Frontzek, filmmaker e fotógrafa em São Paulo.`;
+  const desc=lead.length>70?cut(lead,155):cut(`${T}. ${lead&&!T.toLowerCase().includes(lead.toLowerCase())?lead.replace(/\.$/,"")+". ":""}${auto}`,158);
+  const gal=w.vids.length?w.imgs:(w.imgs.length?w.imgs:[]);
+  const C=[["Início","/"],["Trabalhos","/trabalhos/"],[T,url]];
+  const work={"@type":"CreativeWork","@id":SITE+url+"#trabalho",name:T,url:SITE+url,description:desc,image:abs(w.thumb),dateCreated:w.year,inLanguage:"pt-BR",creator:{"@id":SITE+"/#ana"},genre:ar.map(areaName)};
+  const graph=[PERSON,work,crumbs(C)];
+  if(gal.length)graph.push({"@type":"ImageGallery",name:`${T}: fotos`,image:gal.slice(0,20).map((g,i)=>({"@type":"ImageObject",contentUrl:abs(u(g)),name:`${T}, foto ${i+1}`,creator:{"@id":SITE+"/#ana"},creditText:"Ana Frontzek",copyrightNotice:"© Ana Frontzek"}))});
+  const rel=W.filter(x=>x!==w).map(x=>[x,areasOf(x).filter(a=>ar.includes(a)).length+(cl&&clientOf(x)===cl?2:0)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+  const sv=SERVICOS.filter(s=>s.match(w,ar)).slice(0,3);
+  out(`trabalho/${w.slug}/index.html`,page({url,title,desc,image:w.thumb,graph,cls:"work",body:`${crumbHtml(C)}
+<div class="head"><h1>${esc(T)}</h1>
+<dl class="mono">${cl?`<dt>Cliente</dt><dd>${esc(cl)}</dd>`:""}<dt>Ano</dt><dd>${w.year}</dd><dt>Área</dt><dd>${ar.map(areaName).join(", ")}</dd><dt>Tipo</dt><dd>${k}</dd></dl></div>
+<div class="txt">${tx.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="mute">${auto}</p>
+${cr.length?`<h2 class="mono">Ficha técnica</h2><dl class="cred">${cr.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`:""}</div>
+${w.vids.length?`<section class="vids" aria-label="Vídeos">${w.vids.map((v,i)=>vbox(v,w,i)).join("")}</section>`:""}
+${gal.length?`<section class="gal" aria-label="Fotos">${gal.map((g,i)=>img(g,`${T}, foto ${i+1} de ${gal.length}, por Ana Frontzek`,i<2&&!w.vids.length?'fetchpriority="high"':'loading="lazy"')).join("")}</section>`:""}
+${!w.vids.length&&!gal.length?img(w.raw,T):""}
+<section class="cta"><h2>Quer algo <em>nessa linha?</em></h2><a class="btn" href="${esc(WA(`Oi Ana! Vi o trabalho "${T}" no seu site e queria conversar sobre um projeto.`))}" rel="noopener">Conversar no WhatsApp</a>${sv.length?`<p class="mono">${sv.map(s=>`<a href="/${s.slug}/">${s.menu}</a>`).join("")}</p>`:""}</section>
+<section><h2>Trabalhos <em>parecidos</em></h2><div class="grid">${rel.map(x=>card(x)).join("")}</div></section>`}));
+}
+
+/* ---------- todos os trabalhos ---------- */
+{const C=[["Início","/"],["Trabalhos","/trabalhos/"]],ys=[...new Set(W.map(w=>w.year))].sort((a,b)=>b-a);
+out("trabalhos/index.html",page({url:"/trabalhos/",title:"Trabalhos de vídeo e fotografia | Ana Frontzek",desc:`${W.length} trabalhos de vídeo e fotografia de Ana Frontzek: automotivo, moda, música, eventos e publicidade, de 2023 a ${ys[0]}.`,image:"/imagens/og.jpg",
+ graph:[PERSON,crumbs(C),{"@type":"CollectionPage",name:"Trabalhos de Ana Frontzek",url:SITE+"/trabalhos/",about:{"@id":SITE+"/#ana"}}],
+ body:`${crumbHtml(C)}<h1>Todos os <em>trabalhos</em></h1><p class="lead">${W.length} projetos de vídeo e fotografia, de 2023 a ${ys[0]}.</p>${ys.map(y=>`<section><h2>${y}</h2><div class="grid">${W.filter(w=>w.year===y).map(w=>card(w)).join("")}</div></section>`).join("")}`}))}
+
+/* ---------- páginas de serviço ---------- */
+for(const s of SERVICOS){const url=`/${s.slug}/`,C=[["Início","/"],[s.menu,url]];
+  const pick=s.pick.map(x=>{const w=W.find(w=>w.slug===x);if(!w)throw new Error("slug inexistente em servicos.mjs: "+x);return w});
+  const more=W.filter(w=>!pick.includes(w)&&s.match(w,areasOf(w)));
+  const hero=s.hero||pick[0].raw;
+  out(`${s.slug}/index.html`,page({url,title:s.title,desc:s.desc,image:u(hero),cls:"svc",
+   graph:[PERSON,crumbs(C),{"@type":"Service",name:s.servico,serviceType:s.servico,description:s.desc,url:SITE+url,provider:{"@id":SITE+"/#negocio"},areaServed:[{"@type":"City",name:"São Paulo"},{"@type":"Country",name:"Brasil"}]},{"@type":"ProfessionalService","@id":SITE+"/#negocio",name:"Ana Frontzek",url:SITE+"/",image:SITE+"/imagens/og.jpg",telephone:"+55 11 95241-2611",address:{"@type":"PostalAddress",addressLocality:"São Paulo",addressRegion:"SP",addressCountry:"BR"}}],
+   body:`${crumbHtml(C)}<h1>${s.h1}</h1><p class="lead">${s.lead}</p>
+<a class="btn" href="${esc(WA(s.wa))}" rel="noopener">Pedir orçamento no WhatsApp</a>
+<div class="hero">${img(hero,s.heroAlt,'fetchpriority="high"')}</div>
+${s.blocos.map(b=>`<section class="bl"><h2>${b[0]}</h2><div>${b[1]}</div></section>`).join("")}
+<section><h2>Trabalhos <em>selecionados</em></h2><div class="grid">${pick.map(x=>card(x)).join("")}</div></section>
+<section class="bl"><h2>Perguntas <em>comuns</em></h2><div class="faq">${s.faq.map(f=>`<h3>${f[0]}</h3><p>${f[1]}</p>`).join("")}</div></section>
+${more.length?`<section><h2 class="sm">Mais ${s.mais}</h2><ul class="list">${more.map(w=>`<li><a href="/trabalho/${w.slug}/">${esc(nice(w))}</a> <span class="mono mute">${w.year}</span></li>`).join("")}</ul></section>`:""}
+<section class="cta"><h2>Vamos criar <em>juntos?</em></h2><a class="btn" href="${esc(WA(s.wa))}" rel="noopener">Conversar no WhatsApp</a><p class="mono">${SERVICOS.filter(x=>x!==s).slice(0,5).map(x=>`<a href="/${x.slug}/">${x.menu}</a>`).join("")}</p></section>`}))}
+
+/* ---------- 404, robots, sitemap ---------- */
+out("404.html",page({url:"/404.html",title:"Página não encontrada | Ana Frontzek",desc:"Essa página não existe.",image:"/imagens/og.jpg",noindex:true,body:`<h1>Essa cena <em>foi cortada.</em></h1><p class="lead">A página que você procurou não existe ou mudou de lugar.</p><a class="btn" href="/">Ir para o início</a> <a class="btn alt" href="/trabalhos/">Ver os trabalhos</a>`}));
+out("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+const x=s=>esc(s);
+const entry=(p,imgs=[])=>`<url><loc>${SITE+p}</loc>${[...new Set(imgs)].map(i=>`<image:image><image:loc>${x(encodeURI(decodeURI(abs(i))))}</image:loc></image:image>`).join("")}</url>`;
+out("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[entry("/",["/imagens/og.jpg","/sobre-ana.jpg"]),...SERVICOS.map(s=>entry(`/${s.slug}/`)),entry("/trabalhos/"),...W.map(w=>entry(`/trabalho/${w.slug}/`,[w.thumb,...w.imgs.map(u)]))].join("\n")}\n</urlset>\n`);
+
+/* remove páginas de trabalhos que saíram do data.js */
+for(const d of fs.readdirSync(path.join(ROOT,"trabalho")))if(!W.some(w=>w.slug===d))fs.rmSync(path.join(ROOT,"trabalho",d),{recursive:true});
+console.log(`ok: ${W.length} trabalhos, ${SERVICOS.length} serviços, ${W.length+SERVICOS.length+2} endereços no sitemap`);

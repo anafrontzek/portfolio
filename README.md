@@ -1,6 +1,6 @@
 # Portfólio — Ana Frontzek
 
-Site: https://anafrontzek.github.io/portfolio/
+Site: https://anafrontzek.com/
 
 Site estático (HTML/CSS/JS puro), pronto para o GitHub Pages.
 
@@ -10,6 +10,12 @@ Site estático (HTML/CSS/JS puro), pronto para o GitHub Pages.
 - `aspect.js` — proporção dos vídeos verticais/quadrados
 - `logo_1.png` — logo do menu · `logo-intro.webm` — animação da abertura (só aparece no PC; no iPhone/Mac o site abre direto)
 - Depois de editar o `data.js`, aumente o número em `data.js?v=7` no `index.html` (ex.: `?v=8`) para os visitantes verem a versão nova na hora.
+
+## SEO (Google)
+- **Sempre que mudar o `data.js`, rode `node seo/build.mjs`** e suba tudo junto. Ele recria as páginas que o Google lê: `/trabalho/<slug>/`, `/trabalhos/`, as páginas de serviço, `sitemap.xml`, `robots.txt` e `404.html`.
+- Textos das páginas de serviço: `seo/servicos.mjs`. Visual: `seo/pagina.css`.
+- Não edite à mão os arquivos gerados: a próxima execução sobrescreve.
+- Propostas, valores, roteiros e rascunhos ficam com `noindex` e fora do sitemap. Não liste essas pastas no `robots.txt`: ele é público e, bloqueadas ali, o Google não conseguiria ler o `noindex`.
 
 ## Como editar um trabalho
 Cada linha em `data.js` é:

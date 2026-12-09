@@ -1,5 +1,5 @@
 // =====================================================================
-//  TRABALHOS — edite aqui. Cada item:
+//  TRABALHOS — edite aqui. Depois rode: node seo/build.mjs (atualiza as páginas do Google). Cada item:
 //  [slug, título, ano, capa, [vídeos Adobe], [fotos], "descrição", destaque?]
 //  Capas/fotos: nome do arquivo no CDN do Adobe Portfolio (ou URL completa).
 //  Vídeos: ID do player Adobe CCV, "yt:ID" (YouTube) ou "mp4:videos/pasta/arquivo.mp4" (vídeo no próprio site; capa = mesmo nome .jpg).
