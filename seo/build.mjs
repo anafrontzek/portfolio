@@ -1,4 +1,4 @@
-// Gera as páginas que o Google lê: /trabalho/<slug>/, /trabalhos/, páginas de serviço, sitemap.xml, robots.txt e 404.html
+// Gera as páginas que o Google lê: /trabalho/<slug>/, /trabalhos/, /uso-de-imagens/, páginas de serviço, sitemap.xml, robots.txt e 404.html
 // Uso: node seo/build.mjs   (rode sempre que mudar o data.js)
 import fs from "node:fs";import path from "node:path";import {fileURLToPath} from "node:url";
 import {SERVICOS} from "./servicos.mjs";
@@ -67,7 +67,7 @@ ${graph?ld(graph):""}
 ${body}
 </main>
 <footer class="mono">
-<nav aria-label="Serviços">${SERVICOS.map(s=>`<a href="/${s.slug}/">${s.menu}</a>`).join("")}<a href="/trabalhos/">Todos os trabalhos</a></nav>
+<nav aria-label="Serviços">${SERVICOS.map(s=>`<a href="/${s.slug}/">${s.menu}</a>`).join("")}<a href="/trabalhos/">Todos os trabalhos</a><a href="/uso-de-imagens/">Uso de imagens</a></nav>
 <p><a href="mailto:contato@anafrontzek.com">contato@anafrontzek.com</a> · <a href="https://www.instagram.com/anafrontzek/" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/anafrontzek" rel="noopener">LinkedIn</a></p>
 <p class="mute">© 2026 Ana Frontzek · CNPJ 59.774.033/0001-31 · São Paulo, SP</p>
 </footer>
@@ -93,7 +93,7 @@ for(const w of W){
   const C=[["Início","/"],["Trabalhos","/trabalhos/"],[T,url]];
   const work={"@type":"CreativeWork","@id":SITE+url+"#trabalho",name:T,url:SITE+url,description:desc,image:abs(w.thumb),dateCreated:w.year,inLanguage:"pt-BR",creator:{"@id":SITE+"/#ana"},genre:ar.map(areaName)};
   const graph=[PERSON,work,crumbs(C)];
-  if(gal.length)graph.push({"@type":"ImageGallery",name:`${T}: fotos`,image:gal.slice(0,20).map((g,i)=>({"@type":"ImageObject",contentUrl:abs(u(g)),name:`${T}, foto ${i+1}`,creator:{"@id":SITE+"/#ana"},creditText:"Ana Frontzek",copyrightNotice:"© Ana Frontzek"}))});
+  if(gal.length)graph.push({"@type":"ImageGallery",name:`${T}: fotos`,image:gal.slice(0,20).map((g,i)=>({"@type":"ImageObject",contentUrl:abs(u(g)),name:`${T}, foto ${i+1}`,creator:{"@id":SITE+"/#ana"},creditText:"Ana Frontzek",copyrightNotice:"© Ana Frontzek",license:SITE+"/uso-de-imagens/",acquireLicensePage:SITE+"/uso-de-imagens/#pedir"}))});
   const rel=W.filter(x=>x!==w).map(x=>[x,areasOf(x).filter(a=>ar.includes(a)).length+(cl&&clientOf(x)===cl?2:0)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
   const sv=SERVICOS.filter(s=>s.match(w,ar)).slice(0,3);
   out(`trabalho/${w.slug}/index.html`,page({url,title,desc,image:w.thumb,graph,cls:"work",body:`${crumbHtml(C)}
@@ -130,13 +130,21 @@ ${s.blocos.map(b=>`<section class="bl"><h2>${b[0]}</h2><div>${b[1]}</div></secti
 ${more.length?`<section><h2 class="sm">Mais ${s.mais}</h2><ul class="list">${more.map(w=>`<li><a href="/trabalho/${w.slug}/">${esc(nice(w))}</a> <span class="mono mute">${w.year}</span></li>`).join("")}</ul></section>`:""}
 <section class="cta"><h2>Vamos criar <em>juntos?</em></h2><a class="btn" href="${esc(WA(s.wa))}" rel="noopener">Conversar no WhatsApp</a><p class="mono">${SERVICOS.filter(x=>x!==s).slice(0,5).map(x=>`<a href="/${x.slug}/">${x.menu}</a>`).join("")}</p></section>`}))}
 
+/* ---------- uso de imagens (campos license e acquireLicensePage do Google) ---------- */
+{const C=[["Início","/"],["Uso de imagens","/uso-de-imagens/"]],wa=WA("Oi Ana! Vi uma imagem no seu site e queria pedir autorização de uso.");
+out("uso-de-imagens/index.html",page({url:"/uso-de-imagens/",title:"Uso de imagens | Ana Frontzek",desc:"Regras de uso das fotos e vídeos publicados no site de Ana Frontzek e como pedir autorização.",image:"/imagens/og.jpg",graph:[PERSON,crumbs(C)],
+ body:`${crumbHtml(C)}<h1>Uso de <em>imagens</em></h1><p class="lead">As fotos e os vídeos deste site são protegidos por direitos autorais. Para usar qualquer um deles, peça autorização antes.</p>
+<section class="bl"><h2>O que <em>pode</em></h2><div><p>Compartilhar o link das páginas deste site.</p></div></section>
+<section class="bl"><h2>O que precisa de <em>autorização</em></h2><div><ul><li>Publicar as imagens em site, rede social, revista ou anúncio</li><li>Cortar, editar ou mudar a cor</li><li>Imprimir ou vender</li><li>Usar para treinar inteligência artificial</li></ul><p>Clientes seguem o que foi combinado no contrato ou na proposta de cada trabalho.</p></div></section>
+<section class="bl" id="pedir"><h2>Como <em>pedir</em></h2><div><p>Mande o link da imagem, onde ela vai aparecer e por quanto tempo. Você também pode escrever para <a href="mailto:contato@anafrontzek.com">contato@anafrontzek.com</a>.</p><p><a class="btn" style="text-decoration:none;color:#fff" href="${esc(wa)}" rel="noopener">Pedir autorização no WhatsApp</a></p></div></section>`}))}
+
 /* ---------- 404, robots, sitemap ---------- */
 out("404.html",page({url:"/404.html",title:"Página não encontrada | Ana Frontzek",desc:"Essa página não existe.",image:"/imagens/og.jpg",noindex:true,body:`<h1>Essa cena <em>foi cortada.</em></h1><p class="lead">A página que você procurou não existe ou mudou de lugar.</p><a class="btn" href="/">Ir para o início</a> <a class="btn alt" href="/trabalhos/">Ver os trabalhos</a>`}));
 out("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const x=s=>esc(s);
 const entry=(p,imgs=[])=>`<url><loc>${SITE+p}</loc>${[...new Set(imgs)].map(i=>`<image:image><image:loc>${x(encodeURI(decodeURI(abs(i))))}</image:loc></image:image>`).join("")}</url>`;
-out("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[entry("/",["/imagens/og.jpg","/sobre-ana.jpg"]),...SERVICOS.map(s=>entry(`/${s.slug}/`)),entry("/trabalhos/"),...W.map(w=>entry(`/trabalho/${w.slug}/`,[w.thumb,...w.imgs.map(u)]))].join("\n")}\n</urlset>\n`);
+out("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[entry("/",["/imagens/og.jpg","/sobre-ana.jpg"]),...SERVICOS.map(s=>entry(`/${s.slug}/`)),entry("/trabalhos/"),entry("/uso-de-imagens/"),...W.map(w=>entry(`/trabalho/${w.slug}/`,[w.thumb,...w.imgs.map(u)]))].join("\n")}\n</urlset>\n`);
 
 /* remove páginas de trabalhos que saíram do data.js */
 for(const d of fs.readdirSync(path.join(ROOT,"trabalho")))if(!W.some(w=>w.slug===d))fs.rmSync(path.join(ROOT,"trabalho",d),{recursive:true});
-console.log(`ok: ${W.length} trabalhos, ${SERVICOS.length} serviços, ${W.length+SERVICOS.length+2} endereços no sitemap`);
+console.log(`ok: ${W.length} trabalhos, ${SERVICOS.length} serviços, ${W.length+SERVICOS.length+3} endereços no sitemap`);
