@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposta — Rafa Ferreira × Gree | Ana Frontzek</title>
-<meta name="claude:search" content="Proposta comercial de edição de cinco reels verticais para uma piloto e a marca de ar-condicionado parceira. Página escura com tipografia grande, prévias 9:16 de cada reel, prazos, valor do pacote com calculadora por prazo de pagamento e botões de aceite, contraproposta e recusa. Orçamento de videomaker, proposta de serviço audiovisual.">
+<meta name="claude:search" content="Proposta comercial de edição de cinco reels verticais para uma piloto e a marca de ar-condicionado parceira. Página escura com tipografia grande, prévias 9:16 de cada reel, prazos, valor do pacote e botões de aceite, contraproposta e recusa. Orçamento de videomaker, proposta de serviço audiovisual.">
 <meta name="description" content="Proposta de edição de 5 reels para Rafa Ferreira × Gree, por Ana Frontzek.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -441,24 +441,16 @@ h1 .ser,h2 .ser{color:var(--acc);font-size:1.22em;line-height:.7;letter-spacing:
       <div class="opt">
         <div class="best"><span class="lbl">Pacote · 5 reels</span><div class="price num">R$ 2.000</div><p class="muted">Sai R$ 400 por vídeo. Guia de gravação, acompanhamento, edição e ajustes dos cinco.</p></div>
       </div>
-      <div class="stack">
-        <span class="lbl">Prazo de pagamento</span>
-        <div class="pay" role="radiogroup" aria-label="Prazo de pagamento">
-          <label><input type="radio" name="pz" value="0" checked>No dia da entrega</label>
-          <label><input type="radio" name="pz" value="5">Em 1 semana · +5%</label>
-        </div>
-      </div>
       <div class="tbl">
         <table>
           <thead><tr><th>Item</th><th class="v">Valor</th></tr></thead>
           <tbody>
             <tr><td>Pacote com 5 reels</td><td class="v">R$ 2.000</td></tr>
-            <tr><td>Acréscimo pelo prazo</td><td class="v" id="acr">R$ 0</td></tr>
-            <tr class="tot"><td>Total</td><td class="v" id="tot">R$ 2.000</td></tr>
+                        <tr class="tot"><td>Total · pago ao fechar o trabalho</td><td class="v" id="tot">R$ 2.000</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="muted small">Pagamento via Pix, com nota fiscal. Se os botões não abrirem seu e-mail, responde direto em contato@anafrontzek.com ou no WhatsApp. Rodadas extras de ajuste ou mudanças de roteiro depois da gravação são combinadas à parte.</p>
+      <p class="muted small">Pagamento de R$ 2.000 via Pix ao fechar o trabalho, com nota fiscal. Se os botões não abrirem seu e-mail, responde direto em contato@anafrontzek.com ou no WhatsApp. Rodadas extras de ajuste ou mudanças de roteiro depois da gravação são combinadas à parte.</p>
       <div class="cta">
         <a class="yes" id="ok" href="#">Aceitar proposta</a>
         <a id="cp" href="#contra" role="button" aria-expanded="false">Fazer contraproposta</a>
@@ -501,15 +493,11 @@ h1 .ser,h2 .ser{color:var(--acc);font-size:1.22em;line-height:.7;letter-spacing:
   var base=2000, fmt=function(n){return "R$ "+n.toLocaleString("pt-BR")};
   function pz(){var r=document.querySelector('input[name="pz"]:checked');return r?+r.value:0}
   function upd(){
-    var p=pz(), a=Math.round(base*p/100), t=base+a;
-    document.getElementById("acr").textContent=fmt(a);
-    document.getElementById("tot").textContent=fmt(t);
-    var prazo=p?"em 1 semana (+5%)":"no dia da entrega";
+    var t=base, prazo="ao fechar o trabalho";
     var s=encodeURIComponent("Proposta Rafa Ferreira × Gree — 5 reels");
     document.getElementById("ok").href="mailto:contato@anafrontzek.com?subject="+s+" · aceite&body="+encodeURIComponent("Oi, Ana! Aceito a proposta dos 5 reels da Gree. Total "+fmt(t)+", pagamento "+prazo+".");
     document.getElementById("no").href="mailto:contato@anafrontzek.com?subject="+s+" · recusa&body="+encodeURIComponent("Oi, Ana! Dessa vez não vou seguir com a proposta.");
   }
-  document.querySelectorAll('input[name="pz"]').forEach(function(i){i.addEventListener("change",upd)});
   var cp=document.getElementById("cp"),box=document.getElementById("contra");
   cp.addEventListener("click",function(e){e.preventDefault();box.hidden=!box.hidden;cp.setAttribute("aria-expanded",String(!box.hidden));if(!box.hidden)document.getElementById("cpv").focus()});
   function cpu(){
