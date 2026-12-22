@@ -576,7 +576,7 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 <div id="project" aria-hidden="true"></div>
 <div id="lightbox"><img alt=""></div>
 
-<script src="data.js?v=25"></script>
+<script src="data.js?v=26"></script>
 <script src="aspect.js?v=13"></script>
 <script>
 (function(){
@@ -624,18 +624,18 @@ function igBlock(codes){codes=[...new Set(codes)].filter(c=>IG[c]);if(!codes.len
   return `<div class="igb"><span class="mono mute">${LANG==="en"?"On Instagram":"No Instagram"}${codes.length>1?(LANG==="en"?` · ${codes.length} posts`:` · ${codes.length} posts somados`):""}</span><div class="metrics" style="margin-top:10px">${t.map((v,i)=>v?`<div><b>${nfh(v)}</b><span class="mono mute">${MLBL[i][LANG]}</span></div>`:"").join("")}</div><div class="iglinks mono">${codes.map((c,i)=>`<a class="open" href="${igUrl(c)}" target="_blank" rel="noopener">${codes.length>1?(LANG==="en"?"Post ":"Post ")+(i+1):(LANG==="en"?"See post":"Ver post")} ↗</a>`).join("")}</div></div>`}
 /* ---------- áreas ---------- */
 const AREAS=[
- ["auto","Automotivo","Automotive",/ford|mustang|bronco|tremor|porsche|911|gt3|gt2|bmw|audi|f1|byd|sealion|cadillac|abarth|subaru|wrx|honda|s2000|civic|veneron|jdm|drift|selfmeet|select-car|racing|velozes|wekfest|midnight|motorgrid|hb20|ferrari|cf-moto|wec|interlagos|split-customs|eclipse|soukoukai|carro-baixo|furiozza|mkstreet|autoconcept|tcr|classic-series|reuniao-off|piaz|ballas|macan|bexp|nascar/],
- ["marcas","Grandes marcas","Major brands",/ford|mustang|bronco|tremor|cadillac|ferrari|bmw|audi|porsche|byd|nike|campari|hellmans|kings|abarth|cf-moto|subaru|hb20|cyberpunk/],
+ ["auto","Automotivo","Automotive",/ford|mustang|bronco|tremor|porsche|911|gt3|gt2|bmw|audi|f1|byd|sealion|cadillac|abarth|subaru|wrx|honda|s2000|civic|veneron|jdm|drift|selfmeet|select-car|racing|velozes|wekfest|midnight|motorgrid|hb20|ferrari|cf-moto|wec|interlagos|split-customs|eclipse|soukoukai|carro-baixo|furiozza|mkstreet|autoconcept|tcr|classic-series|reuniao-off|piaz|ballas|macan|bexp|nascar|fiat/],
+ ["marcas","Grandes marcas","Major brands",/ford|mustang|bronco|tremor|cadillac|ferrari|bmw|audi|porsche|byd|nike|campari|hellmans|kings|abarth|cf-moto|subaru|hb20|cyberpunk|fiat/],
  ["moda","Moda","Fashion",/fashion|zafira|ballas|difee|desfile|luchiari|kings|nike|well-collective|fenzi|classic-series|poka-pala/],
  ["musica","Música","Music",/batalha|bda|cynthia|carla-sol|corazon|catherine|videoclipe|atividade|anjosbaratas|pocah|poka-pala|interestadual/],
- ["eventos","Eventos","Events",/aftermovie|jdm-culture|selfmeet|select-car|wekfest|midnight|velozes|festival|wec|racing-track|reuniao-off|bexp|lancamento|porsche-cup|copa-hb20|motorgrid|bda|batalha|interestadual|pocah|furiozza|travessia|kitesurf|desfile|gt-series|aniversario|nascar/],
- ["pub","Publicidade","Advertising",/ford|byd|cadillac|abarth|cf-moto|kings|nike|campari|hellmans|bem-bolado|mimos|sao-gualter|brasedo|paito|veneron|eurobike|fenzi|classic-series|split-customs|zafira|subaru|teaser|publicidade|ferrari|audi|raio-x|macan|cyberpunk/],
+ ["eventos","Eventos","Events",/aftermovie|jdm-culture|selfmeet|select-car|wekfest|midnight|velozes|festival|wec|racing-track|reuniao-off|bexp|lancamento|porsche-cup|copa-hb20|motorgrid|bda|batalha|interestadual|pocah|furiozza|travessia|kitesurf|desfile|gt-series|aniversario|nascar|inauguracao/],
+ ["pub","Publicidade","Advertising",/ford|byd|cadillac|abarth|cf-moto|kings|nike|campari|hellmans|bem-bolado|mimos|sao-gualter|brasedo|paito|veneron|eurobike|fenzi|classic-series|split-customs|zafira|subaru|teaser|publicidade|ferrari|audi|raio-x|macan|cyberpunk|fiat/],
  ["backstage","Backstage","Backstage",/backstage|lembrancas|still-para-videoclipe|natal-2025|making-of/],
  ["ensaio","Ensaios","Creative shoots",/after-a-break-up/],
  ["autoral","Autoral","Personal",/bariloche|semelhantes|demo-reel|postcards|best-of/]];
 const areasOf=w=>{const a=AREAS.filter(x=>x[3].test(w.slug)).map(x=>x[0]);return a.length?a:["autoral"]};
 const areaName=k=>{const a=AREAS.find(x=>x[0]===k);return LANG==="en"?a[2]:a[1]};
-const CLIENTS=[[/ford|mustang|bronco|tremor/,"Ford"],[/byd/,"BYD"],[/cadillac/,"Cadillac"],[/abarth/,"Abarth · Fiat"],[/cf-moto/,"CF Moto"],[/kings/,"Kings Sneakers"],[/nike/,"Well Collective · Nike"],[/campari/,"Campari"],[/hellmans/,"Hellmann's · NBA · BDA"],[/eurobike/,"Eurobike Magazine"],[/paito/,"Paito Imports & Antunes Custom"],[/veneron/,"Veneron"],[/jdm/,"JDM Culture"],[/selfmeet/,"Selfmeet"],[/motorgrid/,"Motorgrid"],[/midnight/,"Midnight Club"],[/batalha|bda/,"Batalha da Aldeia"],[/porsche-cup/,"Porsche Cup Brasil"],[/hb20/,"Hyundai"],[/ferrari/,"Ferrari"],[/fenzi/,"Fenzi"],[/classic-series/,"Classic Series"],[/difee/,"Difee Cult"],[/bem-bolado/,"Bem Bolado"],[/mimos/,"Mimos"],[/sao-gualter/,"São Gualter"],[/brasedo/,"Brasero · WorldClass"],[/piaz/,"Valentina Piaz"],[/zafira/,"Záfira"],[/ballas/,"Ballas Club"],[/autoconcept/,"AutoConcept · Motakulture"],[/split-customs/,"Split Customs"],[/subaru/,"Subaru"],[/semelhantes/,"Semelhantes"],[/macan/,"Igor Finzi"],[/cyberpunk/,"CD Projekt Red"]];
+const CLIENTS=[[/ford|mustang|bronco|tremor/,"Ford"],[/byd/,"BYD"],[/cadillac/,"Cadillac"],[/abarth/,"Abarth · Fiat"],[/fuelture/,"Fuelture · Fiat"],[/cf-moto/,"CF Moto"],[/kings/,"Kings Sneakers"],[/nike/,"Well Collective · Nike"],[/campari/,"Campari"],[/hellmans/,"Hellmann's · NBA · BDA"],[/eurobike/,"Eurobike Magazine"],[/paito/,"Paito Imports & Antunes Custom"],[/veneron/,"Veneron"],[/jdm/,"JDM Culture"],[/selfmeet/,"Selfmeet"],[/motorgrid/,"Motorgrid"],[/midnight/,"Midnight Club"],[/batalha|bda/,"Batalha da Aldeia"],[/porsche-cup/,"Porsche Cup Brasil"],[/hb20/,"Hyundai"],[/ferrari/,"Ferrari"],[/fenzi/,"Fenzi"],[/classic-series/,"Classic Series"],[/difee/,"Difee Cult"],[/bem-bolado/,"Bem Bolado"],[/mimos/,"Mimos"],[/sao-gualter/,"São Gualter"],[/brasedo/,"Brasero · WorldClass"],[/piaz/,"Valentina Piaz"],[/zafira/,"Záfira"],[/ballas/,"Ballas Club"],[/autoconcept/,"AutoConcept · Motakulture"],[/split-customs/,"Split Customs"],[/subaru/,"Subaru"],[/semelhantes/,"Semelhantes"],[/macan/,"Igor Finzi"],[/cyberpunk/,"CD Projekt Red"]];
 const clientOf=w=>{const c=CLIENTS.find(x=>x[0].test(w.slug));return c?c[1]:""};
 const splitDesc=d=>{const cr=[],tx=[];(d||"").split("\n").forEach(l=>{const m=l.match(/^([^:]{2,48}):\s*(.+)$/);if(m&&!/https?$/i.test(m[1]))cr.push([m[1].trim(),m[2].trim()]);else if(l.trim())tx.push(l)});return {cr,tx:tx.join("\n")}};
 function tags(w){const t=[],T=w.title.toLowerCase();
