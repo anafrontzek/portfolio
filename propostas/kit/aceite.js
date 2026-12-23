@@ -16,6 +16,9 @@
     dias: 1,                 // quantas datas o cliente escolhe (diárias)
     datas: [],               // datas já combinadas: mostra travadas, sem escolher
     semDomingo: false,
+    inicio: '',              // primeira data que o cliente pode escolher (AAAA-MM-DD)
+    bloqueadas: [],          // datas fechadas além da agenda (AAAA-MM-DD)
+    extra: null,             // função que devolve um texto (ex.: respostas do briefing) enviado junto com o aceite
     prazos: [
       { id: 'dia',    nome: 'No dia',   sub: 'Pix ou transferência no dia da captação', dias: 0,  taxa: 0 },
       { id: 'semana', nome: '1 semana', sub: 'Até 7 dias depois da captação',           dias: 7,  taxa: 5 },
@@ -98,11 +101,12 @@
 
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const travado = C.datas && C.datas.length > 0;
+  const base = C.inicio && parse(C.inicio) > hoje ? parse(C.inicio) : hoje;
   const S = {
     prazo: C.prazos[0].id,
     sel: travado ? C.datas.slice() : [],
-    ocupado: new Set(), ate: null, carregou: false,
-    mes: travado ? parse(C.datas[0]) : new Date(hoje.getFullYear(), hoje.getMonth(), 1)
+    ocupado: new Set(C.bloqueadas), ate: null, carregou: false,
+    mes: travado ? parse(C.datas[0]) : new Date(base.getFullYear(), base.getMonth(), 1)
   };
   S.mes = new Date(S.mes.getFullYear(), S.mes.getMonth(), 1);
 
@@ -184,13 +188,13 @@
       const dt = new Date(y, m, d), k = ymd(dt);
       let cls = 'ac-day', dis = false;
       if (travado) { cls += S.sel.includes(k) ? ' lock' : ' past'; dis = true; }
-      else if (dt < hoje || (S.ate && k > S.ate)) { cls += ' past'; dis = true; }
+      else if (dt < base || (S.ate && k > S.ate)) { cls += ' past'; dis = true; }
       else if (S.ocupado.has(k) || (C.semDomingo && dt.getDay() === 0)) { cls += ' x'; dis = true; }
       else if (S.sel.includes(k)) cls += ' on';
       h += `<button class="${cls}" data-k="${k}" ${dis ? 'disabled' : ''} aria-label="${d} de ${MESES[m]}">${d}</button>`;
     }
     $('acDays').innerHTML = h;
-    $('acPrev').disabled = new Date(y, m, 1) <= new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+    $('acPrev').disabled = new Date(y, m, 1) <= new Date(base.getFullYear(), base.getMonth(), 1);
     const lim = S.ate ? parse(S.ate) : null;
     $('acNext').disabled = !!(lim && new Date(y, m + 1, 1) > lim);
   }
@@ -217,7 +221,7 @@
     try {
       const r = await fetch(C.api + '?acao=agenda', { signal: ctrl.signal });
       const j = await r.json();
-      if (j.ok) { S.ocupado = new Set(j.ocupado); S.ate = j.ate; S.carregou = true; S.sel = travado ? S.sel : S.sel.filter(k => !S.ocupado.has(k)); }
+      if (j.ok) { S.ocupado = new Set(j.ocupado.concat(C.bloqueadas)); S.ate = j.ate; S.carregou = true; S.sel = travado ? S.sel : S.sel.filter(k => !S.ocupado.has(k)); }
     } catch (e) { /* segue sem agenda */ }
     clearTimeout(t); renderCal(); status(); check();
   }
@@ -237,10 +241,11 @@
     if (resposta === 'aceite' && !check()) { $('acErr').textContent = 'Escolha a data primeiro.'; return; }
     if (!nome) { $('acErr').textContent = 'Coloca seu nome pra eu saber quem é.'; $('acNome').focus(); return; }
     const p = prazo();
+    const extra = resposta === 'aceite' && typeof C.extra === 'function' ? C.extra() : '';
     const dados = {
       resposta, proposta: C.proposta, cliente: C.cliente ? `${C.cliente} · ${nome}` : nome, trabalho: C.trabalho,
       datas: resposta === 'aceite' ? S.sel : [], prazo: p.nome, valor_base: C.valor, acrescimo_pct: p.taxa,
-      travado, valor_final: final(), cai_em: resposta === 'aceite' ? caiEm() : '', contato, motivo: $('acObs').value.trim(),
+      travado, valor_final: final(), cai_em: resposta === 'aceite' ? caiEm() : '', contato, motivo: [$('acObs').value.trim(), extra].filter(Boolean).join('\n\n'),
       site: $('acSite').value
     };
     const btn = $(resposta === 'aceite' ? 'acSim' : 'acNao'); const txt = btn.textContent;
@@ -260,7 +265,7 @@
   }
   function msg(d) {
     return d.resposta === 'aceite'
-      ? `Oi, Ana! Aqui é ${d.cliente}. Aceitei a proposta ${d.proposta} (${d.trabalho}) para ${d.datas.map(br).join(', ')}, pagamento ${d.prazo.toLowerCase()} — R$ ${brl(d.valor_final)}.`
+      ? `Oi, Ana! Aqui é ${d.cliente}. Aceitei a proposta ${d.proposta} (${d.trabalho}) para ${d.datas.map(br).join(', ')}, pagamento ${d.prazo.toLowerCase()} — R$ ${brl(d.valor_final)}.${typeof C.extra === 'function' && d.motivo ? '\n\n' + d.motivo : ''}`
       : `Oi, Ana! Aqui é ${d.cliente}. Sobre a proposta ${d.proposta}: dessa vez não vamos seguir.${d.motivo ? ' ' + d.motivo : ''}`;
   }
   function feito(d) {
