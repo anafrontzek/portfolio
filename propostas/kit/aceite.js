@@ -18,6 +18,7 @@
     semDomingo: false,
     inicio: '',              // primeira data que o cliente pode escolher (AAAA-MM-DD)
     bloqueadas: [],          // datas fechadas além da agenda (AAAA-MM-DD)
+    // prazo com "aposNota: true" conta da emissão da nota: a página não mostra data exata
     extra: null,             // função que devolve um texto (ex.: respostas do briefing) enviado junto com o aceite
     prazos: [
       { id: 'dia',    nome: 'No dia',   sub: 'Pix ou transferência no dia da captação', dias: 0,  taxa: 0 },
@@ -128,8 +129,8 @@
           <span class="ac-lbl">(1) Forma de pagamento</span>
           <div class="ac-opts" id="acOpts"></div>
           <div class="ac-total">
-            <div class="ac-row"><span>Valor do trabalho</span><b>R$ ${brl(C.valor)}</b></div>
-            <div class="ac-row"><span>Acréscimo do prazo</span><b id="acTaxa"></b></div>
+            <div class="ac-row"><span>Valor ${C.prazos.length > 1 ? 'do trabalho' : 'total'}</span><b>R$ ${brl(C.valor)}</b></div>
+            <div class="ac-row" ${C.prazos.length > 1 ? '' : 'hidden style="display:none"'}><span>Acréscimo do prazo</span><b id="acTaxa"></b></div>
             <div class="ac-big"><small>R$ </small><span id="acFinal"></span></div>
             <div class="ac-row"><span>Pagamento em</span><b id="acCai">escolha a data ao lado</b></div>
           </div>
@@ -164,12 +165,12 @@
   function renderOpts() {
     $('acOpts').innerHTML = C.prazos.map(p => `
       <button class="ac-opt ${p.id === S.prazo ? 'on' : ''}" data-id="${p.id}">
-        <i>${p.taxa ? '+' + p.taxa + '%' : 'sem acréscimo'}</i><b>${esc(p.nome)}</b><span>${esc(p.sub || '')}</span>
+        <i>${p.taxa ? '+' + p.taxa + '%' : C.prazos.length > 1 ? 'sem acréscimo' : 'com nota fiscal'}</i><b>${esc(p.nome)}</b><span>${esc(p.sub || '')}</span>
       </button>`).join('');
     const p = prazo();
     $('acTaxa').textContent = p.taxa ? `+${p.taxa}% · R$ ${brl(final() - C.valor)}` : 'sem acréscimo';
     const [int, dec] = brl(final()).split(','); $('acFinal').innerHTML = `${int}<small>,${dec}</small>`;
-    $('acCai').textContent = caiEm() ? br(caiEm()) : 'escolha a data ao lado';
+    $('acCai').textContent = p.aposNota ? p.nome : caiEm() ? br(caiEm()) : 'escolha a data ao lado';
   }
   $('acOpts').addEventListener('click', e => {
     const b = e.target.closest('.ac-opt'); if (!b) return;
@@ -274,7 +275,7 @@
       <span class="ac-lbl" style="color:${sim ? 'var(--a-ok)' : 'var(--a-mute)'}">${sim ? '● Proposta aceita' : '○ Resposta enviada'}</span>
       <h3>${sim ? 'Fechado<span class="ac-dot">.</span>' : 'Valeu pelo<br>retorno<span class="ac-dot">.</span>'}</h3>
       <p>${sim
-        ? `Reservei ${d.datas.map(br).join(', ')} na minha agenda. Pagamento ${esc(d.prazo.toLowerCase())}: <b style="color:var(--a-fg)">R$ ${brl(d.valor_final)}</b>${d.cai_em ? ' até ' + br(d.cai_em) : ''}, com nota fiscal. Te chamo pra alinhar os detalhes.`
+        ? `Reservei ${d.datas.map(br).join(', ')} na minha agenda. Pagamento ${esc(d.prazo.toLowerCase())}: <b style="color:var(--a-fg)">R$ ${brl(d.valor_final)}</b>${d.cai_em && !prazo().aposNota ? ' até ' + br(d.cai_em) : ''}, com nota fiscal. Te chamo pra alinhar os detalhes.`
         : 'Recebi sua resposta. Se mudar alguma coisa ou quiser ajustar a proposta, é só me chamar.'}</p>
       <a class="ac-btn" href="${wa(msg(d))}" target="_blank" rel="noopener">${sim ? 'Avisar no WhatsApp →' : 'Falar no WhatsApp →'}</a>
     </div>`;

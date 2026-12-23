@@ -296,6 +296,9 @@ h1 .ser,h2 .ser{color:var(--acc);font-size:1.22em;line-height:.7;letter-spacing:
 </style>
 <style>
 /* específico desta proposta */
+.tit{font-size:clamp(40px,12.4vw,84px)}
+.nb{white-space:nowrap}
+@media (min-width:760px){.tit{font-size:clamp(52px,7vw,96px);line-height:.95}}
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 .tab{text-decoration:none}
 .tab.go{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -307,12 +310,26 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 .spreads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .spreads img{width:100%;aspect-ratio:1024/613;object-fit:cover}
 @media (max-width:640px){.spreads{grid-template-columns:1fr}}
-.locs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
-@media (max-width:1000px){.locs{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.locs{grid-template-columns:1fr}}
-.locs .tags{display:flex;gap:6px;flex-wrap:wrap}
+/* escolha visual do clima */
+.moods{clear:both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.moods{grid-template-columns:1fr 1fr}}
+.moods label{position:relative;cursor:pointer;display:grid;gap:10px;align-content:start}
+.moods input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.moods .f45{outline:1px solid transparent;outline-offset:4px;transition:outline-color .2s}
+.moods input:checked ~ .f45{outline:2px solid var(--fg)}
+.moods input:focus-visible ~ .f45{outline:2px solid var(--acc)}
+.moods b{font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}
+.moods b::before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--mute);flex:none}
+.moods input:checked ~ b::before{background:var(--acc);border-color:var(--acc)}
+.sub{padding:40px 0 14px;border-bottom:1px solid var(--fg)}
+.sub:first-child{padding-top:0}
+.sub h3{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:20px}
+.dts{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dts label{display:grid;gap:8px;font-size:14px;color:var(--mute)}
+.dts .tx{min-height:52px}
+@media (max-width:480px){.dts{grid-template-columns:1fr}}
 /* briefing */
-.brief{display:grid;border-top:1px solid var(--line)}
+.brief{display:grid}
 .q{border:0;margin:0;padding:24px 0;border-bottom:1px solid var(--line);display:grid;gap:14px;min-width:0}
 .q legend{float:left;width:100%;padding:0;font-weight:700;font-size:18px;letter-spacing:-.01em}
 .q legend small{display:block;font-weight:400;font-size:14px;color:var(--mute);letter-spacing:0;margin-top:4px}
@@ -332,7 +349,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 .qt .tt{border-bottom:0;font-weight:700}
 .stp{gap:4px}
 .stp button{appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);font:400 18px var(--sans);cursor:pointer}
-.stp button:hover{border-color:var(--fg)}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp button:hover:not(:disabled){border-color:var(--fg)}
 .stp output{min-width:30px;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.qt{gap:0 12px}.stp{gap:0}.stp button{width:36px;height:40px}.stp output{min-width:24px}}
 .send{display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
@@ -362,7 +380,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
       <div class="lbl">(03)<br>Cadillac Lyriq e Vistiq</div>
       <div class="lbl">(04)<br>Agenda a partir de 03.01.2027</div>
     </div>
-    <h1>Dois <span class="ser">Cadillac</span>.</h1>
+    <h1 class="tit">Eurobike Magazine <span class="nb">— <span class="ser">Cadillac</span></span></h1>
     <div class="hero-foot">
       <p>Proposta de ensaio editorial do Lyriq e do Vistiq, um azul e um vermelho, para a edição que vai para a gráfica no começo de março.</p>
       <div class="mono muted">Proposta · 23.12.2026</div>
@@ -399,10 +417,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
   </div>
 
   <div class="row">
-    <div class="head"><span class="idx">(03) As fotos</span><h2>11 fotos <span class="ser">por</span> carro</h2><p class="muted small">A mesma divisão do M2 CS. No briefing vocês ajustam as quantidades.</p></div>
+    <div class="head"><span class="idx">(03) As fotos</span><h2>11 fotos <span class="ser">por</span> carro</h2><p class="muted small">A mesma divisão do M2 CS. No briefing vocês redistribuem como preferirem.</p></div>
     <div class="body">
       <div class="lines">
-        <div class="line"><span class="n">4</span><div><h3>Carro inteiro</h3><p>Frente, traseira, perfil e uma aberta com o cenário. Uma delas é vertical, com respiro no topo para o título, pensada para a capa.</p></div><span class="t">1 capa + 3 páginas</span></div>
+        <div class="line"><span class="n">4</span><div><h3>Carro inteiro</h3><p>Frente, traseira, perfil e uma aberta com o cenário. Uma delas é vertical, com respiro no topo para o título, pensada para a capa. Se a capa for com os dois juntos, ela entra nessa conta.</p></div><span class="t">1 capa + 3 páginas</span></div>
         <div class="line"><span class="n">4</span><div><h3>Detalhes externos</h3><p>Grade e assinatura de luz, lanterna, roda e emblema.</p></div><span class="t">Páginas</span></div>
         <div class="line"><span class="n">3</span><div><h3>Interior</h3><p>Painel e tela, bancos e acabamento.</p></div><span class="t">Páginas</span></div>
       </div>
@@ -410,39 +428,34 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
     </div>
   </div>
 
-  <div class="row full">
-    <div class="body">
-      <div class="twelve">
-        <div style="grid-column:1 / span 4;display:grid;gap:14px;align-content:start;min-width:0;padding-right:16px"><span class="idx">(04) Locações</span><h2>Quatro <span class="ser">cenários</span></h2></div>
-        <div style="grid-column:5 / span 8;min-width:0" class="prose"><p class="lead">Minha sugestão é um cenário para cada carro: o vermelho na estrada, contra o verde da mata, e o azul na cidade, na virada da tarde para a noite.</p>
-        <p class="muted">As duas matérias ficam com cara própria, e a luz permite fazer as duas no mesmo dia. As fotos abaixo são de trabalhos meus e mostram o clima, não o local exato.</p></div>
-      </div>
-      <div class="locs">
-        <div class="m"><div class="f45"><img class="fill" src="/imagens/cadillac-brasil/foto051.webp" alt="Cadillac em movimento em estrada cercada de árvores" loading="lazy"></div><div class="tags"><span class="tag on">A</span><span class="tag">Natureza</span><span class="tag">Dia</span></div><h3>Estrada na mata</h3><p>Estrada dos Romeiros (SP-312), com curvas, mata e o rio ao lado, saindo de Barueri. Boa para foto em movimento.</p></div>
-        <div class="m"><div class="f45"><img class="fill" style="object-position:center 70%" src="/imagens/fotografia-mustang-dark-horse/foto001.webp" alt="Mustang Dark Horse na beira de uma represa" loading="lazy"></div><div class="tags"><span class="tag on">B</span><span class="tag">Natureza</span><span class="tag">Fim de tarde</span></div><h3>Beira de represa</h3><p>Água, horizonte limpo e luz baixa. Opções na Guarapiranga ou em Mairiporã, em área particular.</p></div>
-        <div class="m"><div class="f45"><img class="fill" src="/imagens/cadillac-brasil/foto018.webp" alt="Cadillac em pavilhão branco de arquitetura contemporânea" loading="lazy"></div><div class="tags"><span class="tag on">C</span><span class="tag">Cidade</span><span class="tag">Dia</span></div><h3>Arquitetura</h3><p>Concreto e linhas limpas, com a cor do carro em destaque. Memorial da América Latina ou uma casa modernista alugada.</p></div>
-        <div class="m"><div class="f45"><img class="fill" style="object-position:center 80%" src="/imagens/bmw-m2cs-eurobike-magazine/foto015.webp" alt="BMW M2 CS à noite sob um viaduto" loading="lazy"></div><div class="tags"><span class="tag on">D</span><span class="tag">Cidade</span><span class="tag">Noite</span></div><h3>Cidade acesa</h3><p>Região da Berrini e da Ponte Estaiada, com prédios de vidro, reflexos e a assinatura de luz dos carros acesa.</p></div>
-      </div>
-      <p class="muted small">Todos dependem de disponibilidade e autorização do local. Com a locação escolhida, eu confirmo o que cada uma exige antes de fechar o dia.</p>
-    </div>
-  </div>
-
   <div class="row" id="briefing">
-    <div class="head"><span class="idx">(05) Briefing</span><h2>Agora <span class="ser">é</span> com vocês</h2><p class="muted small">É só marcar. O que ainda não souberem pode ficar em branco, e as respostas seguem junto com o aceite no fim da página.</p></div>
+    <div class="head"><span class="idx">(04) Briefing</span><h2>Agora <span class="ser">é</span> com vocês</h2><p class="muted small">É só marcar. O que ainda não souberem pode ficar em branco, e as respostas seguem junto com o aceite no fim da página.</p></div>
     <div class="body">
       <form class="brief" id="bf">
-        <fieldset class="q" data-t="Clima"><legend>Que clima vocês buscam?</legend><div class="ops" data-r="Natureza|Cidade|Um cenário para cada carro|Quero a sua sugestão"></div></fieldset>
-        <fieldset class="q" data-t="Luz"><legend>Ensaio diurno ou noturno?</legend><div class="ops" data-r="Dia|Fim de tarde|Noite|Dia e noite"></div></fieldset>
-        <fieldset class="q" data-t="Locação"><legend>Qual locação chamou atenção?<small>Pode marcar mais de uma.</small></legend><div class="ops" data-c="A · Estrada na mata|B · Beira de represa|C · Arquitetura|D · Cidade acesa"></div><input class="tx" id="b-loc" data-l="Outra locação" aria-label="Outra locação" placeholder="Têm outro lugar em mente? Escrevam aqui"></fieldset>
-        <fieldset class="q" data-q><legend>Quantas fotos de cada carro?<small>A proposta cobre até 22 no total. Acima disso, eu ajusto o valor com vocês antes.</small></legend>
+        <div class="sub"><h3>A revista</h3></div>
+        <fieldset class="q" data-t="Capa"><legend>Na capa, vocês querem os dois carros juntos?</legend><div class="ops" data-r="Sim, os dois juntos|Só o Lyriq|Só o Vistiq|A capa não será da Cadillac|Ainda não definimos"></div></fieldset>
+        <fieldset class="q" data-q><legend>Como dividir as fotos?<small>São 22 no total. Mudem entre capa, páginas e carros como preferirem.</small></legend>
           <div class="qt" id="qt"></div></fieldset>
-        <fieldset class="q" data-t="Capa da edição"><legend>Um dos Cadillac vai para a capa?</legend><div class="ops" data-r="Lyriq|Vistiq|Os dois juntos|Não vai para a capa|Ainda não definimos"></div></fieldset>
-        <fieldset class="q" data-t="Foto dos dois juntos"><legend>Querem uma foto dos dois carros juntos?</legend><div class="ops" data-r="Sim|Não"></div></fieldset>
-        <fieldset class="q" data-t="Backstage"><legend>Querem gravação de backstage?<small>Bastidores do ensaio para as redes da Eurobike. É um adicional, com valor à parte.</small></legend><div class="ops" data-r="Sim, um vídeo curto|Sim, vídeo e stories|Quero receber o orçamento|Não"></div></fieldset>
-        <fieldset class="q" data-t="Carro azul"><legend>Qual dos dois é o azul?</legend><div class="ops" data-r="Lyriq|Vistiq"></div></fieldset>
-        <fieldset class="q" data-t="Carros disponíveis"><legend>Os dois carros já chegaram?</legend><div class="ops" data-r="Sim, os dois|Falta o Lyriq|Falta o Vistiq"></div></fieldset>
-        <fieldset class="q" data-t="Uso das fotos"><legend>Onde as fotos vão ser usadas?</legend><div class="ops" data-c="Revista|Redes sociais|Site|Anúncios"></div></fieldset>
         <fieldset class="q"><legend>Até quando precisam das fotos prontas?</legend><input class="tx" id="b-prazo" data-l="Fotos prontas até" aria-label="Data limite das fotos" placeholder="Ex.: 10 de fevereiro"></fieldset>
+
+        <div class="sub"><h3>O cenário</h3></div>
+        <fieldset class="q" data-t="Clima"><legend>Que clima vocês buscam?<small>Fotos de trabalhos meus, só para sentir a linguagem. Pode marcar mais de um.</small></legend><div class="moods">
+          <label><input type="checkbox" id="m1" value="Natureza"><div class="f45"><img class="fill" src="/imagens/fotografia-mustang-dark-horse/foto001.webp" alt="Mustang na beira da água, entre árvores" loading="lazy" style="object-position:center 70%"></div><b>Natureza</b></label>
+          <label><input type="checkbox" id="m2" value="Cidade"><div class="f45"><img class="fill" src="/imagens/bmw-m2cs-eurobike-magazine/foto011.webp" alt="BMW M2 CS em rua colorida à noite" loading="lazy" style="object-position:center 80%"></div><b>Cidade</b></label>
+          <label><input type="checkbox" id="m3" value="Arquitetura"><div class="f45"><img class="fill" src="/imagens/cadillac-brasil/foto018.webp" alt="Cadillac em pavilhão branco de linhas retas" loading="lazy"></div><b>Arquitetura</b></label>
+          <label><input type="checkbox" id="m4" value="Estúdio"><div class="f45"><img class="fill" src="/imagens/cadillac-brasil/foto004.webp" alt="Cadillac vermelho em fundo claro com reflexo no chão" loading="lazy"></div><b>Estúdio</b></label>
+        </div></fieldset>
+        <fieldset class="q" data-t="Luz"><legend>Ensaio diurno ou noturno?</legend><div class="ops" data-r="Dia|Fim de tarde|Noite|Dia e noite"></div></fieldset>
+        <fieldset class="q" data-t="Cenários"><legend>Os dois carros no mesmo cenário?</legend><div class="ops" data-r="Sim, no mesmo|Um cenário para cada carro|Ainda não definimos"></div></fieldset>
+        <fieldset class="q" data-t="Locação"><legend>Já têm uma locação em mente?</legend><div class="ops" data-r="Sim|Ainda não, quero ideias"></div><input class="tx" id="b-loc" data-l="Qual locação" aria-label="Qual locação" placeholder="Se sim, qual?"></fieldset>
+
+        <div class="sub"><h3>Os carros no dia</h3></div>
+        <fieldset class="q"><legend>Quando os carros chegam?</legend><div class="dts"><label>Cadillac Lyriq<input class="tx" type="date" id="b-dl" data-l="Lyriq chega em"></label><label>Cadillac Vistiq<input class="tx" type="date" id="b-dv" data-l="Vistiq chega em"></label></div></fieldset>
+        <fieldset class="q" data-t="Segurança"><legend>Vai ter segurança acompanhando os carros?</legend><div class="ops" data-r="Sim, a Eurobike cuida disso|O local já tem segurança|Não vai precisar|Ainda não definimos"></div></fieldset>
+        <fieldset class="q" data-t="Limpeza e manutenção"><legend>Querem um profissional só para a limpeza e a manutenção dos carros?<small>Ele cuida dos carros entre uma foto e outra, enquanto eu fico só na fotografia. Valor à parte.</small></legend><div class="ops" data-r="Sim, quero o orçamento|Não, a Eurobike leva alguém"></div></fieldset>
+
+        <div class="sub"><h3>Extras</h3></div>
+        <fieldset class="q" data-t="Backstage"><legend>Querem gravação de backstage?<small>Bastidores do ensaio em vídeo. Valor à parte.</small></legend><div class="ops" data-r="Sim, quero o orçamento|Não"></div></fieldset>
         <fieldset class="q"><legend>O que não pode faltar?</legend><textarea class="tx" id="b-obs" rows="3" data-l="Não pode faltar" aria-label="O que não pode faltar" placeholder="Um detalhe do carro, uma referência, o tema da matéria…"></textarea></fieldset>
       </form>
       <div class="send"><a class="pill" id="bwa" href="https://wa.me/5511952412611" target="_blank" rel="noopener">Enviar só o briefing no WhatsApp</a><span class="muted small" id="bn">Se ainda não for fechar a data hoje.</span></div>
@@ -450,12 +463,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
   </div>
 
   <div class="row">
-    <div class="head"><span class="idx">(06) Prazos</span><h2>Do briefing <span class="ser">à</span> gráfica</h2></div>
+    <div class="head"><span class="idx">(05) Prazos</span><h2>Do briefing <span class="ser">à</span> gráfica</h2></div>
     <div class="body">
       <ol class="steps">
         <li><b>Agora</b><span>Vocês respondem ao briefing e escolhem a data.</span></li>
-        <li><b>Antes</b><span>Confirmo a locação e as autorizações com vocês e mando o roteiro de fotos.</span></li>
-        <li><b>No dia</b><span>Fotografo os dois carros. Eles precisam chegar lavados e carregados, com alguém da Eurobike para manobrar.</span></li>
+        <li><b>Antes</b><span>Definimos a locação juntos e eu mando o roteiro de fotos.</span></li>
+        <li><b>No dia</b><span>Fotografo os dois carros. Eles precisam chegar lavados e carregados, com alguém para manobrar.</span></li>
         <li><b>+5 dias úteis</b><span>Entrego as fotos editadas em alta resolução, numa galeria para baixar.</span></li>
         <li><b>Março</b><span>A revista vai para impressão.</span></li>
       </ol>
@@ -463,19 +476,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
   </div>
 
   <div class="row" style="border-bottom:0">
-    <div class="head"><span class="idx">(07) Investimento</span><h2>Valores</h2></div>
+    <div class="head"><span class="idx">(06) Investimento</span><h2>Valores</h2></div>
     <div class="body">
-      <div class="big num">R$ 5.000</div>
-      <div class="tbl"><table>
-        <thead><tr><th>Item</th><th class="v">Valor</th></tr></thead>
-        <tbody>
-          <tr><td>Cadillac Lyriq<span class="muted">11 fotos editadas</span></td><td class="v">R$ 2.500</td></tr>
-          <tr><td>Cadillac Vistiq<span class="muted">11 fotos editadas</span></td><td class="v">R$ 2.500</td></tr>
-          <tr class="tot"><td>Total</td><td class="v">R$ 5.000</td></tr>
-        </tbody></table></div>
+      <div class="stack"><span class="lbl">Valor total</span><div class="big num">R$ 5.900</div><p class="lead">Pagamento em 15 dias após a emissão da nota fiscal.</p></div>
       <div class="cols2">
-        <div class="stack"><span class="lbl">Incluso</span><p>Uma diária com os dois carros, equipamento, direção do ensaio, seleção, edição e nota fiscal.</p></div>
-        <div class="stack"><span class="lbl">À parte, se houver</span><p>Aluguel e taxas de locação, backstage e fotos além das 22. Tudo combinado com vocês antes.</p></div>
+        <div class="stack"><span class="lbl">Incluso</span><p>Uma diária com os dois carros, equipamento, direção do ensaio, seleção e 22 fotos editadas.</p></div>
+        <div class="stack"><span class="lbl">À parte, só se vocês quiserem</span><p>Profissional de limpeza e manutenção dos carros e gravação de backstage. Marcando no briefing, eu mando o orçamento.</p></div>
       </div>
     </div>
   </div>
@@ -491,7 +497,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 <script>
 /* Briefing: monta as opções, guarda no navegador e gera o texto que segue com o aceite. */
 (function(){
-  var F=document.getElementById("bf"),K="eurobike-revista",N={lc:1,lp:10,vc:1,vp:10};
+  var F=document.getElementById("bf"),K="eurobike-revista-2",N={lc:1,lp:10,vc:1,vp:10};
   F.querySelectorAll(".ops").forEach(function(o,i){
     var multi="c" in o.dataset;
     o.innerHTML=(o.dataset.c||o.dataset.r).split("|").map(function(t,j){return '<label><input type="'+(multi?"checkbox":"radio")+'" name="q'+i+'" id="q'+i+'-'+j+'" value="'+t+'"><span>'+t+'</span></label>'}).join("");
@@ -504,29 +510,31 @@ html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
     var L=[];
     F.querySelectorAll(".q").forEach(function(q){
       if("q" in q.dataset){L.push("Fotos: Lyriq "+N.lc+" capa + "+N.lp+" páginas; Vistiq "+N.vc+" capa + "+N.vp+" páginas (total "+total()+")");return}
-      var c=[].map.call(q.querySelectorAll(".ops input:checked"),function(e){return e.value});
+      var c=[].map.call(q.querySelectorAll(".ops input:checked,.moods input:checked"),function(e){return e.value});
       if(c.length)L.push(q.dataset.t+": "+c.join(", "));
-      q.querySelectorAll(".tx").forEach(function(e){if(e.value.trim())L.push(e.dataset.l+": "+e.value.trim())});
+      q.querySelectorAll(".tx").forEach(function(e){if(e.value.trim())L.push(e.dataset.l+": "+(e.type==="date"?e.value.split("-").reverse().join("/"):e.value.trim()))});
     });
     return "BRIEFING\n"+L.join("\n");
   }
   window.BRIEFING=resumo;
   function upd(){
     for(var k in N)document.getElementById("n-"+k).textContent=N[k];
-    var t=total();document.getElementById("n-t").textContent="Total: "+t+(t===1?" foto":" fotos")+(t>22?" · acima das 22 inclusas, eu envio o ajuste":"");
+    var t=total();document.getElementById("n-t").textContent="Total: "+t+(t===1?" foto":" fotos")+(t<22?" · faltam "+(22-t)+" para as 22 inclusas":"");
+    F.querySelectorAll("button[data-d='1']").forEach(function(b){b.disabled=t>=22});
     document.getElementById("bwa").href="https://wa.me/5511952412611?text="+encodeURIComponent("Oi, Ana! Segue o briefing dos Cadillac para a Eurobike Magazine.\n\n"+resumo());
     try{localStorage.setItem(K,JSON.stringify({n:N,c:[].map.call(F.querySelectorAll("input:checked"),function(e){return e.id}),t:[].map.call(F.querySelectorAll(".tx"),function(e){return [e.id,e.value]})}))}catch(e){}
   }
   try{var s=JSON.parse(localStorage.getItem(K));if(s){Object.assign(N,s.n);s.c.forEach(function(i){var e=document.getElementById(i);if(e)e.checked=true});s.t.forEach(function(a){var e=document.getElementById(a[0]);if(e)e.value=a[1]})}}catch(e){}
-  F.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;N[k]=Math.max(0,Math.min(40,N[k]+ +b.dataset.d));upd()});
+  F.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;N[k]=Math.max(0,N[k]+ +b.dataset.d);upd()});
   F.addEventListener("input",upd);F.addEventListener("submit",function(e){e.preventDefault()});upd();
 })();
-window.ACEITE={proposta:"EB-REV-0127",cliente:"Eurobike",trabalho:"Ensaio Cadillac Lyriq e Vistiq · Eurobike Magazine",valor:5000,dias:1,tipo:"cliente",
+window.ACEITE={proposta:"EB-REV-0127",cliente:"Eurobike",trabalho:"Ensaio Cadillac Lyriq e Vistiq · Eurobike Magazine",valor:5900,dias:1,
+  prazos:[{id:"15nf",nome:"15 dias após a nota",sub:"Transferência ou Pix",dias:15,taxa:0,aposNota:true}],
   inicio:"2027-01-03",                       /* disponível depois de 2 de janeiro */
   bloqueadas:["2027-02-05","2027-02-06","2027-02-07","2027-02-08","2027-02-09"],
   extra:function(){return window.BRIEFING()}};
 </script>
 <script src="../kit/config.js?v=2"></script>
-<script src="../kit/aceite.js?v=6"></script>
+<script src="../kit/aceite.js?v=7"></script>
 </body>
 </html>
