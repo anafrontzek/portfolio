@@ -1,0 +1,32 @@
+# Portfólio em anafrontzek.com hospedado na Hostinger (antes GitHub Pages).
+# A loja (WordPress) fica em /loja e tem o próprio .htaccess.
+
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# https e sem www, como no GitHub Pages
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://anafrontzek.com%{REQUEST_URI} [L,R=301]
+
+# /pasta -> /pasta/ (o GitHub Pages fazia isso sozinho)
+RewriteCond %{REQUEST_URI} !^/loja
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+
+# não servir a pasta .git
+RewriteRule (^|/)\.git - [F,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType video/mp4 "access plus 30 days"
+ExpiresByType video/webm "access plus 30 days"
+</IfModule>
