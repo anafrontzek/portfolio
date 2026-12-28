@@ -37,7 +37,7 @@ const crumbs=l=>({"@type":"BreadcrumbList",itemListElement:l.map(([n,h],i)=>({"@
 const ld=g=>`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":g}).replace(/</g,"\\u003c")}</script>`;
 
 /* ---------- páginas principais ---------- */
-const MENU=[["trabalhos","/trabalhos/","nav.works","Trabalhos"],["marcas","/parcerias/","nav.brands","Para marcas"],["videoaulas","/gravacao-de-videoaulas/","nav.va","Videoaulas"],["sobre","/sobre/","nav.about","Sobre"],["contato","/contato/","nav.contact","Contato"]];
+const MENU=[["inicio","/","nav.home","Início"],["trabalhos","/trabalhos/","nav.works","Trabalhos"],["marcas","/parcerias/","nav.brands","Para marcas"],["videoaulas","/gravacao-de-videoaulas/","nav.va","Videoaulas"],["sobre","/sobre/","nav.about","Sobre"],["contato","/contato/","nav.contact","Contato"]];
 const S=n=>rd(`seo/secoes/${n}.html`).trimEnd();
 const v=f=>`/${f}?v=${crypto.createHash("md5").update(rd(f)).digest("hex").slice(0,8)}`; // muda sozinho quando o arquivo muda
 const FONTS='<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">';
@@ -145,7 +145,7 @@ ${graph?ld(graph):""}
 </head>
 <body${cls?` class="${cls}"`:""}>
 <header class="bar"><a href="/" aria-label="Ana Frontzek, página inicial"><img src="/logo_1.png" alt="Ana Frontzek" width="1200" height="535"></a>
-<nav class="mono" aria-label="Principal">${MENU.map(([k,h,,n],i)=>`<a${i&&i<4?' class="hid"':""} href="${h}">${n}</a>`).join("")}</nav></header>
+<nav class="mono" aria-label="Principal">${MENU.map(([k,h,,n],i)=>`<a${i>1&&i<5?' class="hid"':""} href="${h}">${n}</a>`).join("")}</nav></header>
 <main>
 ${body}
 </main>

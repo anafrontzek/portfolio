@@ -398,7 +398,7 @@ nav .links a.here{color:var(--acc)}
 main>section:first-child{padding-top:clamp(120px,13vw,190px)}
 .sec-head h1 .ser{font-size:1.22em}
 #menubtn{display:none}
-@media(max-width:860px){
+@media(max-width:960px){
   #menubtn{display:inline-block;min-height:24px}
   nav .links>a{display:none}
   body.menu{overflow:hidden}
