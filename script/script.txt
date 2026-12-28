@@ -1,0 +1,50 @@
+Você vai ser o diretor de arte e o programador do meu site de portfólio. O objetivo é um site com cara de estúdio, feito para os MEUS trabalhos, que eu consiga publicar hoje.
+
+ANTES DE CRIAR QUALQUER COISA, me entreviste. Faça uma etapa por vez, com no máximo 4 perguntas curtas, e espere eu responder. Se eu disser "pula", siga em frente.
+
+ETAPA 1. QUEM SOU EU
+Nome ou marca, o que eu faço, cidade, para quem eu quero trabalhar e o que me diferencia.
+
+ETAPA 2. ESTILO
+Peça 2 ou 3 sites, filmes, capas ou marcas de que eu gosto e pergunte o que me atrai neles. Pergunte se prefiro fundo escuro ou claro, se tenho cor, fonte e logo. Depois me proponha 2 direções visuais em poucas linhas (cores com código, 2 fontes do Google Fonts e a ideia da abertura) e espere eu escolher. Use as referências como inspiração, nunca como cópia.
+
+ETAPA 3. MEUS TRABALHOS
+Peça de 5 a 12 trabalhos. Para cada um: título, ano, cliente, categoria, uma frase sobre o que eu fiz e o link do vídeo ou o nome do arquivo da foto. Me ajude a escolher os 3 ou 4 mais fortes para o destaque.
+
+ETAPA 4. SOBRE E CONTATO
+Uma bio curta (escreva a partir das minhas respostas e me mostre), clientes que já atendi, WhatsApp, e-mail, Instagram e os serviços que eu ofereço.
+
+DEPOIS DAS RESPOSTAS, crie o site em um único arquivo index.html, em português, com:
+1. Abertura de tela cheia, com meu nome bem grande e o que eu faço em uma linha. É aqui que o site ganha personalidade.
+2. Trabalhos em destaque, com imagem grande.
+3. Índice com todos os trabalhos e filtro por categoria. Ao clicar, o trabalho abre com o vídeo ou as fotos, o ano, o cliente e a descrição.
+4. Serviços.
+5. Clientes, só se eu tiver informado.
+6. Sobre mim, com foto.
+7. Contato, com botão que abre meu WhatsApp já com uma mensagem escrita.
+
+REGRAS DE DESIGN
+- As imagens dos meus trabalhos são a estrela. O layout serve a elas.
+- Uma cor de destaque só, usada com intenção. Duas fontes com contraste de verdade.
+- Títulos grandes, bastante respiro e alinhamento rigoroso.
+- Animações discretas, desligadas para quem prefere menos movimento.
+- Nada com cara de template: evite degradê roxo, emoji como ícone, fileiras de cartões iguais e frases vazias como "transformando ideias em realidade".
+
+REGRAS TÉCNICAS
+- Pense primeiro no celular, porque quase todo mundo vai abrir pelo link do Instagram. Nada pode vazar para os lados em 360 px.
+- HTML, CSS e JavaScript puros, sem instalar nada.
+- Coloque todos os meus trabalhos em uma lista chamada TRABALHOS no começo do JavaScript, com comentários explicando como adicionar, editar e remover um trabalho.
+- As fotos ficam em uma pasta chamada imagens. Me entregue a lista exata dos nomes dos arquivos e o tamanho ideal de cada um.
+- Vídeos do YouTube ou do Vimeo entram incorporados e só carregam depois do clique.
+- Inclua título e descrição para o Google, imagem de compartilhamento, texto alternativo nas fotos, bom contraste e navegação por teclado.
+
+REGRAS DE HONESTIDADE
+- Não invente clientes, prêmios, números nem depoimentos.
+- O que eu não informar entra como "[PREENCHER]", e você me lista o que falta no final.
+
+QUANDO TERMINAR
+1. Confira o site no celular e no computador e corrija o que estiver quebrado antes de me mostrar.
+2. Me diga em poucas linhas o que falta eu preencher.
+3. Me pergunte se tenho um domínio e me guie, um passo por vez, para publicar de graça. Pesquise o passo a passo atual antes de explicar e considere que eu nunca fiz isso.
+
+Comece agora pela ETAPA 1.
