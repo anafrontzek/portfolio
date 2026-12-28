@@ -4,12 +4,22 @@ Site: https://anafrontzek.com/
 
 Site estático (HTML/CSS/JS puro), pronto para o GitHub Pages.
 
+## Páginas
+| Endereço | Conteúdo | Textos em |
+|---|---|---|
+| `/` | abertura, marcas, destaques, caminhos, director's cut | `seo/secoes/` |
+| `/trabalhos/` | índice completo com filtros | `seo/secoes/indice.html` |
+| `/parcerias/` | Para marcas: métricas, publis, cases, entregas | `seo/secoes/para-marcas.html` e números em `marcas.js` |
+| `/gravacao-de-videoaulas/` | videoaulas | `seo/secoes/videoaulas.html` e `seo/servicos.mjs` |
+| `/sobre/` · `/contato/` | sobre · formulário | `seo/secoes/` |
+
+**Depois de editar qualquer arquivo, rode `node seo/build.mjs`.** Os `index.html` são gerados: não edite à mão.
+
 ## Arquivos
-- `index.html` — layout, estilo e comportamento do site
-- `data.js` — **todos os trabalhos** (título, ano, capa, vídeos, fotos, descrição, destaque). É aqui que você edita.
-- `aspect.js` — proporção dos vídeos verticais/quadrados
-- `logo_1.png` — logo do menu · `logo-intro.webm` — animação da abertura (só aparece no PC; no iPhone/Mac o site abre direto)
-- Depois de editar o `data.js`, aumente o número em `data.js?v=7` no `index.html` (ex.: `?v=8`) para os visitantes verem a versão nova na hora.
+- `data.js` — **todos os trabalhos** · `aspect.js` — proporção dos vídeos
+- `site.css` / `site.js` — visual e comportamento comuns (inclui a tradução EN e os números de cada post, `IG`)
+- `marcas.css` / `marcas.js` — só da página Para marcas
+- O build troca sozinho o `?v=` dos arquivos quando eles mudam.
 
 ## SEO (Google)
 - **Sempre que mudar o `data.js`, rode `node seo/build.mjs`** e suba tudo junto. Ele recria as páginas que o Google lê: `/trabalho/<slug>/`, `/trabalhos/`, as páginas de serviço, `sitemap.xml`, `robots.txt` e `404.html`.
